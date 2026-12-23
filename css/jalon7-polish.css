@@ -1627,3 +1627,74 @@ body .office.salon17 .footline #offline {
   background: #000000;
   color: #ffffff;
 }
+
+/* --- Jalon 18 : Chapitre I & Chapitre II Extrême dans la modale Campagne --- */
+.campaign-chap18 {
+  margin: 6px 0 12px;
+  padding: 10px 9px 8px;
+  border-radius: 12px;
+  background: rgba(11, 28, 39, 0.72);
+  border: 1px solid rgba(228, 191, 130, 0.26);
+}
+
+.campaign-chap18.is-extreme18 {
+  background: radial-gradient(ellipse at 105% 0%, rgba(102, 46, 118, 0.28), transparent 56%), rgba(17, 15, 24, 0.88);
+  border: 1px solid rgba(186, 146, 214, 0.45);
+  box-shadow: inset 0 0 0 2px rgba(14, 12, 20, 0.65);
+}
+
+.campaign-chap-head18 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.campaign-chap-head18 strong {
+  font-family: Georgia, serif;
+  font-size: 0.96rem;
+  color: #ffe8b8;
+  letter-spacing: 0.02em;
+}
+
+.campaign-chap18.is-extreme18 .campaign-chap-head18 strong {
+  color: #f3d6ff;
+}
+
+.campaign-chap-head18 span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #e4bf82;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 232, 184, 0.1);
+  border: 1px solid rgba(228, 191, 130, 0.28);
+}
+
+.campaign-chap18.is-extreme18 .campaign-chap-head18 span {
+  color: #ebd0ff;
+  border-color: rgba(186, 146, 214, 0.45);
+  background: rgba(140, 88, 172, 0.22);
+}
+
+.campaign-chap-desc18 {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: rgba(245, 239, 223, 0.84);
+  text-align: left;
+}
+
+.contrast .campaign-chap18,
+.contrast .campaign-chap18.is-extreme18 {
+  background: #000000;
+  border: 2px solid #ffffff;
+  box-shadow: none;
+}
+
+.contrast .campaign-chap-head18 strong,
+.contrast .campaign-chap-head18 span,
+.contrast .campaign-chap-desc18 {
+  color: #ffffff;
+}

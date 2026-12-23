@@ -55,7 +55,7 @@
         { id: 'o5', kind: 'plante', cells: ['E6'], occupiable: false },
         { id: 'o6', kind: 'table', cells: ['B6'], occupiable: false },
         { id: 'o7', kind: 'coffre', cells: ['D7'], occupiable: false },
-        { id: 'o8', kind: 'tapis', cells: ['C3', 'D3'], occupiable: true },
+        { id: 'o8', kind: 'tapis', cells: ['B3', 'C3'], occupiable: true },
         { id: 'o9', kind: 'chaise', cells: ['G6'], occupiable: true },
       ],
       victim: 'Martial',

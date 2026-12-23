@@ -507,6 +507,7 @@ function act(action) {
       return;
     case "locate": {
       let r = termRule(E.people[i].rule);
+      if (!r || !["room", "beside", "on"].includes(r[0])) return;
       focusObject = focusObject === r[1] ? "" : r[1];
       render();
       if (focusObject)
