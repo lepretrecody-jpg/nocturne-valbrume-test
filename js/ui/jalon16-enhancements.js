@@ -458,6 +458,351 @@
     }
   }
 
+
+  // =========================================================================
+  // JALON 17 : +2 ENQUÊTES 9×9 EXTRÊME EN MODE LIBRE (54 -> 56 DOSSIERS)
+  // =========================================================================
+  const EXTRA_FREE_EXTREME_CASES17 = [
+    {
+      id: 'libre-extreme-01',
+      version: 1,
+      mode: 'libre',
+      level: 4,
+      decor: 6,
+      soundscape: 6,
+      chime: 247,
+      labels: {
+        A: 'Atelier',
+        B: 'Cadran',
+        C: 'Fonderie',
+        D: 'Couloir',
+        E: 'Bureau',
+        F: 'Verrière',
+        G: 'Réserve',
+        H: 'Vestibule',
+        I: 'Loge',
+      },
+      rooms: [
+        'AAAABBCCC',
+        'AAAABBCCC',
+        'DDDBBBCCC',
+        'DDDBEEEII',
+        'DDFFEEEII',
+        'FFFFGGHII',
+        'FFGGGGHHI',
+        'FFFGGGHHI',
+        'FFGGGGHHH',
+      ],
+      objects: [
+        { id: 'o0', kind: 'valise', cells: ['F8'], occupiable: false },
+        { id: 'o1', kind: 'coffre', cells: ['I2'], occupiable: false },
+        { id: 'o2', kind: 'étagère', cells: ['E2'], occupiable: false },
+        { id: 'o3', kind: 'table', cells: ['A4'], occupiable: false },
+        { id: 'o4', kind: 'caisse', cells: ['H9'], occupiable: false },
+        { id: 'o5', kind: 'plante', cells: ['E8'], occupiable: false },
+        { id: 'o6', kind: 'valise', cells: ['F6'], occupiable: false },
+        { id: 'o7', kind: 'coffre', cells: ['C2'], occupiable: false },
+        { id: 'o8', kind: 'étagère', cells: ['E3'], occupiable: false },
+        { id: 'o9', kind: 'table', cells: ['E6'], occupiable: false },
+        { id: 'o10', kind: 'table', cells: ['B8'], occupiable: false },
+        { id: 'o11', kind: 'coffre', cells: ['B1'], occupiable: false },
+        { id: 'o12', kind: 'chaise', cells: ['D5'], occupiable: true },
+        { id: 'o13', kind: 'chaise', cells: ['B5'], occupiable: true },
+        { id: 'o14', kind: 'tapis', cells: ['G5', 'F5'], occupiable: true },
+      ],
+      victim: 'Théodore',
+      victimId: 'p8',
+      suspects: [
+        {
+          id: 'p0',
+          name: 'Irène',
+          job: 'Horlogère',
+          rule: ['beside', 'valise'],
+          text: 'Irène vérifiait un mouvement à côté d’une valise.',
+          lead: 'Deux valises se font face dans la réserve : leurs cloisons ne laissent que deux cases libres sur la même colonne.',
+        },
+        {
+          id: 'p1',
+          name: 'Victor',
+          job: 'Fondeur',
+          rule: ['room', 'C'],
+          text: 'Victor surveillait les moules dans la fonderie.',
+          lead: 'La fonderie couvre trois lignes en haut à droite ; croisez ses colonnes avec le couloir et le vestibule.',
+        },
+        {
+          id: 'p2',
+          name: 'Céleste',
+          job: 'Dessinatrice',
+          rule: ['room', 'B'],
+          text: 'Céleste relevait les cotes dans la salle du cadran.',
+          lead: 'Entre les étagères et la colonne d’Irène, le cadran se réduit dès que les axes voisins sont réservés.',
+        },
+        {
+          id: 'p3',
+          name: 'Bastien',
+          job: 'Contremaître',
+          rule: ['beside', 'table'],
+          text: 'Bastien pointait les livraisons à côté d’une table.',
+          lead: 'Trois tables sont réparties entre couloir, bureau et verrière : éliminez les axes déjà verrouillés.',
+        },
+        {
+          id: 'p4',
+          name: 'Noémie',
+          job: 'Comptable',
+          rule: ['and', ['room', 'H'], ['row', 9]],
+          text: 'Noémie contrôlait le registre dans le vestibule, ligne 9.',
+          lead: 'La caisse coupe la neuvième ligne du vestibule : il ne reste que deux colonnes à arbitrer avec la victime.',
+        },
+        {
+          id: 'p5',
+          name: 'Gaspard',
+          job: 'Magasinier',
+          rule: ['room', 'G'],
+          text: 'Gaspard inventoriait les ressorts dans la réserve.',
+          lead: 'Les valises et la plante découpent la réserve ; utilisez les réservations d’axes pour isoler sa ligne.',
+        },
+        {
+          id: 'p6',
+          name: 'Margaux',
+          job: 'Verrière',
+          rule: ['room', 'F'],
+          text: 'Margaux nettoyait les lentilles sous la verrière.',
+          lead: 'Grande pièce centrale : ne cherchez pas Margaux en premier, laissez les lignes et colonnes voisines se refermer.',
+        },
+        {
+          id: 'p7',
+          name: 'Laurent',
+          job: 'Veilleur',
+          rule: ['and', ['room', 'D'], ['row', 3]],
+          text: 'Laurent faisait sa ronde dans le couloir, ligne 3.',
+          lead: 'Sur la troisième ligne, le couloir occupe trois colonnes à gauche : confrontez-les aux bords des tables.',
+        },
+      ],
+      chapter: [
+        'L’horlogerie des brumes',
+        'Manufacture des Brumes',
+        '01 h 42',
+        'Le ressort cassé',
+        'Libre · Extrême I',
+        'Examiner le ressort',
+        'À une heure quarante-deux, les établis de la manufacture des Brumes se figent d’un seul coup : un ressort maître a sauté sous pression.',
+        'Théodore, maître-régleur de nuit, est retrouvé inanimé au pied du vestibule avant la relève des fondeurs. Huit employés jurent n’avoir pas quitté leur poste.',
+        'Grille Extrême 9 × 9 : aucune pose triviale au départ. Croisez les réservations d’axes, les voisinages d’objets et la règle de solitude.',
+        'Un éclat d’acier trempé s’est logé dans le revers de {n}. Seul avec Théodore dans le vestibule à 01 h 42, {n} a maquillé l’incident en bris mécanique.',
+      ],
+      portraits: {
+        Irène: ['visages', 0],
+        Victor: ['visages', 1],
+        Céleste: ['visages', 2],
+        Bastien: ['visages', 3],
+        Noémie: ['visages', 4],
+        Gaspard: ['visages', 5],
+        Margaux: ['visages', 6],
+        Laurent: ['visages', 7],
+        Théodore: ['visages', 8],
+      },
+    },
+    {
+      id: 'libre-extreme-02',
+      version: 1,
+      mode: 'libre',
+      level: 4,
+      decor: 8,
+      soundscape: 8,
+      chime: 185,
+      labels: {
+        A: 'Rotonde',
+        B: 'Vestibule',
+        C: 'Cartothèque',
+        D: 'Salle d’eau',
+        E: 'Dépôt',
+        F: 'Crypte',
+        G: 'Caveau',
+        H: 'Galerie',
+        I: 'Bureau',
+      },
+      rooms: [
+        'AAABBBCCC',
+        'AAABBBCCC',
+        'AADDBBCCC',
+        'DDDEEEIII',
+        'DDDEEEHII',
+        'FFGEEEHII',
+        'FFGGHHHII',
+        'FFGGGHHHI',
+        'FFFGGGGHH',
+      ],
+      objects: [
+        { id: 'o0', kind: 'valise', cells: ['C3'], occupiable: false },
+        { id: 'o1', kind: 'table', cells: ['I2'], occupiable: false },
+        { id: 'o2', kind: 'caisse', cells: ['A6'], occupiable: false },
+        { id: 'o3', kind: 'coffre', cells: ['E2'], occupiable: false },
+        { id: 'o4', kind: 'plante', cells: ['I3'], occupiable: false },
+        { id: 'o5', kind: 'étagère', cells: ['G6'], occupiable: false },
+        { id: 'o6', kind: 'valise', cells: ['I5'], occupiable: false },
+        { id: 'o7', kind: 'table', cells: ['H7'], occupiable: false },
+        { id: 'o8', kind: 'caisse', cells: ['C1'], occupiable: false },
+        { id: 'o9', kind: 'coffre', cells: ['F7'], occupiable: false },
+        { id: 'o10', kind: 'table', cells: ['G7'], occupiable: false },
+        { id: 'o11', kind: 'coffre', cells: ['D8'], occupiable: false },
+        { id: 'o12', kind: 'chaise', cells: ['G9'], occupiable: true },
+        { id: 'o13', kind: 'chaise', cells: ['B3'], occupiable: true },
+        { id: 'o14', kind: 'tapis', cells: ['A4', 'B4'], occupiable: true },
+      ],
+      victim: 'Octavie',
+      victimId: 'p8',
+      suspects: [
+        {
+          id: 'p0',
+          name: 'Isidore',
+          job: 'Hydrographe',
+          rule: ['room', 'D'],
+          text: 'Isidore lavait des plaques gravées dans la salle d’eau.',
+          lead: 'La salle d’eau s’étend sur trois lignes à gauche : croisez ses colonnes avec la crypte et les coffres.',
+        },
+        {
+          id: 'p1',
+          name: 'Delphine',
+          job: 'Relieuse',
+          rule: ['room', 'C'],
+          text: 'Delphine classait des portulans dans la cartothèque.',
+          lead: 'La troisième ligne de la cartothèque est réservée par Sébastien ; observez les deux lignes supérieures.',
+        },
+        {
+          id: 'p2',
+          name: 'Édouard',
+          job: 'Serrurier',
+          rule: ['room', 'F'],
+          text: 'Édouard vérifiait les verrous de la crypte.',
+          lead: 'La septième ligne de la crypte appartient déjà à Amélie : réduisez les colonnes restantes de la crypte.',
+        },
+        {
+          id: 'p3',
+          name: 'Camille',
+          job: 'Greffière',
+          rule: ['beside', 'coffre'],
+          text: 'Camille scellait une liasse à côté d’un coffre.',
+          lead: 'Trois coffres sont dispersés entre vestibule, galerie et caveau : vérifiez lesquels conservent une case libre.',
+        },
+        {
+          id: 'p4',
+          name: 'Sébastien',
+          job: 'Archiviste',
+          rule: ['and', ['room', 'C'], ['row', 3]],
+          text: 'Sébastien relevait un relevé de marée en cartothèque, ligne 3.',
+          lead: 'La plante bloque l’angle droit de la troisième ligne : seules deux colonnes restent ouvertes en cartothèque.',
+        },
+        {
+          id: 'p5',
+          name: 'Fabienne',
+          job: 'Graveuse',
+          rule: ['room', 'H'],
+          text: 'Fabienne rangeait ses burins dans la galerie.',
+          lead: 'Entre les tables et l’étagère, la galerie se referme dès que les lignes basses du caveau sont fixées.',
+        },
+        {
+          id: 'p6',
+          name: 'Léonard',
+          job: 'Gardien',
+          rule: ['beside', 'chaise'],
+          text: 'Léonard faisait halte à côté d’une chaise.',
+          lead: 'Comparez les deux chaises (rotonde et caveau) avec la solitude de la victime et les axes de la crypte.',
+        },
+        {
+          id: 'p7',
+          name: 'Amélie',
+          job: 'Copiste',
+          rule: ['and', ['room', 'F'], ['row', 7]],
+          text: 'Amélie recopiait une carte marine dans la crypte, ligne 7.',
+          lead: 'Deux colonnes seulement en ligne 7 de la crypte : elles gouvernent immédiatement le haut gauche du plan.',
+        },
+      ],
+      chapter: [
+        'La crypte des cartes',
+        'Archives de la Darse',
+        '03 h 18',
+        'Le compas faussé',
+        'Libre · Extrême II',
+        'Vérifier le compas',
+        'À trois heures dix-huit, la lampe à pétrole des archives hydrographiques vacille sous la voûte humide : une carte des hauts-fonds a disparu du pupitre.',
+        'Octavie, conservatrice adjointe, gisait près des casiers du caveau, un compas de laiton tordu dans la main. Huit spécialistes travaillaient de nuit sous la Darse.',
+        'Grille Extrême 9 × 9 : aucun emplacement n’est donné d’emblée. Combinez réservations d’axes, voisinages d’objets et pièce unique de la victime.',
+        'Le compas tordu porte l’encoche du porte-mines de {n}. Seul avec Octavie dans le caveau à 03 h 18, {n} a voulu effacer la trace du relevé avant l’aube.',
+      ],
+      portraits: {
+        Isidore: ['visages', 9],
+        Delphine: ['visages', 10],
+        Édouard: ['visages', 11],
+        Camille: ['visages', 12],
+        Sébastien: ['visages', 13],
+        Fabienne: ['visages', 14],
+        Léonard: ['visages', 15],
+        Amélie: ['visages', 16],
+        Octavie: ['visages', 17],
+      },
+    },
+  ];
+
+  function registerExtraFreeExtremeCases17() {
+    if (typeof CAT === 'undefined' || !Array.isArray(CAT)) return;
+    for (const spec of EXTRA_FREE_EXTREME_CASES17) {
+      if (typeof idIndex !== 'undefined' && idIndex.has(spec.id)) continue;
+      const caseObj = {
+        id: spec.id,
+        version: spec.version,
+        mode: spec.mode,
+        level: spec.level,
+        decor: spec.decor,
+        soundscape: spec.soundscape,
+        chime: spec.chime,
+        labels: spec.labels,
+        rooms: spec.rooms,
+        objects: spec.objects,
+        victim: spec.victim,
+        victimId: spec.victimId,
+        suspects: spec.suspects,
+        chapter: spec.chapter,
+      };
+      const newIdx = CAT.length;
+      CAT.push(caseObj);
+      if (typeof idIndex !== 'undefined') idIndex.set(caseObj.id, newIdx);
+      if (typeof chapters !== 'undefined') chapters.push(caseObj.chapter);
+      if (typeof variants !== 'undefined') variants.set(caseObj.id + '/' + caseObj.version, caseObj);
+      if (typeof rateTable !== 'undefined') {
+        rateTable[caseObj.id] = { 1: [null, 12] };
+      }
+      if (typeof limits !== 'undefined' && typeof rate === 'function') {
+        limits[caseObj.id] = rate(caseObj.id, caseObj.version);
+      }
+      if (typeof portraits99 !== 'undefined' && spec.portraits) {
+        for (const [personName, ref] of Object.entries(spec.portraits)) {
+          portraits99[caseObj.id + '/' + personName] = ref;
+        }
+      }
+      if (typeof engines !== 'undefined' && typeof engine === 'function') {
+        const eng = engine(caseObj);
+        const origStep = eng.step;
+        let cachedRoute17 = null;
+        eng.step = function stepExtreme17(p, preferred = -1) {
+          const base = origStep(p, preferred);
+          if (base && (base.bad !== undefined || base.i !== undefined)) return base;
+          if (typeof deductions15 === 'function') {
+            try {
+              cachedRoute17 = cachedRoute17 || deductions15(eng.domains, eng.room, eng.people);
+              const nxt = cachedRoute17.find((q) => !p[q.i]);
+              if (nxt) return nxt;
+            } catch (_) {}
+          }
+          return base || {};
+        };
+        engines.push(eng);
+      }
+      if (typeof freeKeys !== 'undefined' && Array.isArray(freeKeys) && !freeKeys.includes(newIdx)) {
+        freeKeys.push(newIdx);
+      }
+    }
+  }
+
   // Override global modeName / tag / library / archive cleanly (without altering murdoku-zone1.js bytes)
   function installCampaignOverrides() {
     const origModeName = typeof global.modeName === 'function' ? global.modeName : null;
@@ -1038,35 +1383,26 @@
     },
   ];
 
+  let onboardingShownThisLaunch17 = false;
+  let onboardingOpen16 = false;
+  let onboardingCloseBound16 = false;
+
   function isOnboardingDone16() {
-    try {
-      if (global.NocturneLocalStorage) {
-        return global.NocturneLocalStorage.getItem(ONBOARDING_KEY) === '1';
-      }
-      return global.localStorage ? global.localStorage.getItem(ONBOARDING_KEY) === '1' : false;
-    } catch (_) {
-      return false;
-    }
+    return Boolean(onboardingShownThisLaunch17);
   }
 
   function markOnboardingDone16() {
     onboardingOpen16 = false;
+    onboardingShownThisLaunch17 = true;
     try {
       if (global.NocturneLocalStorage) {
-        return global.NocturneLocalStorage.setItem(ONBOARDING_KEY, '1');
-      }
-      if (global.localStorage) {
+        global.NocturneLocalStorage.setItem(ONBOARDING_KEY, '1');
+      } else if (global.localStorage) {
         global.localStorage.setItem(ONBOARDING_KEY, '1');
-        return true;
       }
-    } catch (_) {
-      return false;
-    }
-    return false;
+    } catch (_) {}
+    return true;
   }
-
-  let onboardingOpen16 = false;
-  let onboardingCloseBound16 = false;
 
   function bindOnboardingClose16() {
     if (onboardingCloseBound16 || typeof dlg === 'undefined' || !dlg || typeof dlg.addEventListener !== 'function') {
@@ -1114,7 +1450,7 @@
         : primary('onboardStep16:' + (step + 1), 'Suivant ›')) +
       '</div>' +
       '<div class="onboard-foot16">' +
-      btn('onboardSkip16', 'Passer', 'plain onboard-skip16') +
+      btn('onboardSkip16', 'Passer · Jouer tout de suite', 'onboard-skip16') +
       '</div>' +
       '</div>';
     if (typeof panel === 'function') {
@@ -1123,8 +1459,9 @@
   }
 
   function maybeStartOnboarding16() {
-    if (isOnboardingDone16()) return false;
+    if (onboardingShownThisLaunch17) return false;
     if (typeof dlg !== 'undefined' && dlg && dlg.open) return false;
+    onboardingShownThisLaunch17 = true;
     openOnboarding16(0);
     return true;
   }
@@ -1132,6 +1469,36 @@
   // =========================================================================
   // AXE 6 : LISIBILITÉ DES CASES AVEC 3+ SUPPOSITIONS (GRILLE COMPACTE + APERÇU)
   // =========================================================================
+  // Jalon 17 : Codes courts uniformes 2 lettres (ex. Ir, Id, In, Is) pour éviter toute confusion I / O / 0
+  function codes17(list) {
+    const fold = (x) => String(x || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const letters = (list || []).map((n) => [...String(n || '').replace(/[^\p{L}]/gu, '')]);
+    const used = new Set();
+    return letters.map((chars, i) => {
+      if (!chars.length) return String(i + 1);
+      const first = chars[0].toUpperCase();
+      let code = chars.length >= 2 ? first + chars[1].toLowerCase() : first;
+      if (used.has(fold(code))) {
+        let alt = null;
+        for (let j = 2; j < chars.length; j++) {
+          const candidate = first + chars[j].toLowerCase();
+          if (!used.has(fold(candidate))) {
+            alt = candidate;
+            break;
+          }
+        }
+        code = alt || first + String(i + 1);
+      }
+      while (used.has(fold(code))) code += '·';
+      used.add(fold(code));
+      return code;
+    });
+  }
+
+  function installShortCodeOverride17() {
+    global.codes14 = codes17;
+  }
+
   function getCellNoteEntries16(c) {
     if (typeof current !== 'function' || typeof names === 'undefined' || typeof N === 'undefined') {
       return [];
@@ -1139,7 +1506,7 @@
     const notes = current().notes || {};
     const m = notes[c] || 0;
     if (!m) return [];
-    const codes = typeof codes14 === 'function' ? codes14(names) : names.map((nm) => nm.slice(0, 2));
+    const codes = codes17(names);
     const entries = [];
     for (let l = 0; l < names.length; l++) {
       if (m & (1 << l)) {
@@ -1178,9 +1545,9 @@
       const occupiedByPawn = p.includes(c);
       const isAxis = !occupiedByPawn && E.open(c) && axes && crossed(axes, c);
       const entries = !occupiedByPawn && !isAxis ? getCellNoteEntries16(c) : [];
+      const strongEl = el.querySelector('strong');
 
       if (entries.length >= 3) {
-        const strongEl = el.querySelector('strong');
         const countCls =
           entries.length === 3
             ? 'n3'
@@ -1208,20 +1575,42 @@
             .join('') +
           '</span>';
         if (strongEl) {
-          strongEl.className = 'notes-box16 ' + countCls;
+          strongEl.className = 'notes-box16 notes-badge17 ' + countCls;
           strongEl.innerHTML = gridMarkup;
         }
         el.classList.add('has-multi-notes16');
         el.setAttribute('title', preview);
         el.setAttribute('data-notes-preview', preview);
+      } else if (entries.length > 0) {
+        const preview = formatNotesPreviewText16(c, entries);
+        const singleCls = entries.length === 1 ? 'n1' : 'n2';
+        if (strongEl) {
+          strongEl.className = 'notes-badge17 ' + singleCls;
+          strongEl.innerHTML =
+            '<span class="notes-inline17 ' +
+            singleCls +
+            '" data-count="' +
+            entries.length +
+            '">' +
+            entries
+              .map(
+                (item) =>
+                  '<span class="note-chip16' +
+                  (item.kind === 'exclude' ? ' is-excl' : '') +
+                  '">' +
+                  esc(item.code) +
+                  '</span>',
+              )
+              .join('') +
+            '</span>';
+        }
+        el.classList.remove('has-multi-notes16');
+        el.setAttribute('title', preview);
+        el.setAttribute('data-notes-preview', preview);
       } else {
         el.classList.remove('has-multi-notes16');
         el.removeAttribute('data-notes-preview');
-        if (entries.length > 0) {
-          el.setAttribute('title', formatNotesPreviewText16(c, entries));
-        } else {
-          el.removeAttribute('title');
-        }
+        el.removeAttribute('title');
       }
     }
   }
@@ -1264,13 +1653,17 @@
   // INITIALISATION IMMÉDIATE AU CHARGEMENT DU MODULE
   // =========================================================================
   registerExtraCampaignCases();
+  registerExtraFreeExtremeCases17();
   installCampaignOverrides();
+  installShortCodeOverride17();
   installPaletteOverride();
   installPortraitFallbackOverride();
 
   const api = Object.freeze({
     ONBOARDING_KEY,
     EXTRA_CAMPAIGN_IDS: EXTRA_CAMPAIGN_CASES.map((c) => c.id),
+    EXTRA_FREE_EXTREME_IDS17: EXTRA_FREE_EXTREME_CASES17.map((c) => c.id),
+    codes17,
     ROOM_PALETTE16: ROOM_PALETTE16.slice(),
     getFreeSynopsis16,
     renderFreeSynopsisCard16,

@@ -1736,6 +1736,141 @@ body .office.salon17 .footline .cover3-back {
   padding-top: 2px;
 }
 
+
+/* --- Jalon 17 : Refonte esthétique Art Déco Nocturne de la page d'accueil --- */
+.cover3.cover3-poster15 {
+  background: radial-gradient(ellipse 95% 65% at 50% 18%, #1d3c4b 0%, #0d212d 55%, #06121a 100%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(232, 196, 130, 0.24);
+}
+
+.cover3-mist15 {
+  background:
+    radial-gradient(ellipse 68% 42% at 50% 24%, rgba(244, 200, 126, 0.22) 0%, rgba(212, 158, 84, 0.08) 42%, transparent 74%),
+    radial-gradient(ellipse 100% 54% at 50% 100%, rgba(5, 16, 23, 0.94) 18%, rgba(8, 22, 31, 0.56) 62%, transparent 100%);
+}
+
+.cover3-frame15 {
+  inset: 10px;
+  border: 1px solid rgba(232, 198, 134, 0.34);
+  box-shadow: inset 0 0 0 3px rgba(7, 19, 27, 0.45), inset 0 0 0 4px rgba(232, 198, 134, 0.14);
+}
+
+.cover3-locale15 {
+  background: rgba(8, 22, 31, 0.72);
+  border: 1px solid rgba(232, 198, 134, 0.32);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.cover3-poster15 .sound-pill14 {
+  background: rgba(8, 22, 31, 0.72);
+  border-color: rgba(232, 198, 134, 0.36);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.cover3-clock15 {
+  box-shadow:
+    0 0 0 1px rgba(243, 211, 148, 0.42),
+    0 0 28px rgba(234, 189, 108, 0.26),
+    0 8px 22px rgba(0, 0, 0, 0.5);
+}
+
+.cover3-hero15 h1 {
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  color: #fff6df;
+  text-shadow:
+    0 2px 0 rgba(16, 33, 43, 0.92),
+    0 8px 28px rgba(0, 0, 0, 0.78),
+    0 0 34px rgba(236, 196, 120, 0.26);
+}
+
+.cover3-hero15 .cover3-sub {
+  color: #f1d39b;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: clamp(0.82rem, 2.5vw, 0.98rem);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72);
+}
+
+.cover3-tagline15 {
+  color: rgba(246, 238, 218, 0.9);
+  font-style: italic;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+}
+
+.cover3-dock15 {
+  background: linear-gradient(180deg, rgba(11, 29, 40, 0.84) 0%, rgba(7, 19, 27, 0.92) 100%);
+  border: 1px solid rgba(232, 198, 134, 0.36);
+  border-radius: 18px;
+  padding: 13px 13px 10px;
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 234, 186, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.cover3-dock15 .cover3-play {
+  background: linear-gradient(115deg, #f8e3b7 0%, #e1b86d 52%, #c99748 100%);
+  border: 1px solid #ffefc9;
+  border-radius: 13px;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 252, 240, 0.72);
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+.cover3-dock15 .cover3-play:hover {
+  filter: brightness(1.05);
+  box-shadow:
+    0 10px 26px rgba(228, 185, 106, 0.24),
+    0 8px 22px rgba(0, 0, 0, 0.48);
+}
+
+.cover3-dock15 .cover3-play strong {
+  font-family: Georgia, serif;
+  letter-spacing: 0.02em;
+}
+
+.cover3-dock15 .cover3-daily-btn,
+.cover3-dock15 .cover3-profile-btn {
+  background: linear-gradient(155deg, rgba(22, 51, 66, 0.86) 0%, rgba(12, 31, 43, 0.92) 100%);
+  border: 1px solid rgba(218, 185, 125, 0.3);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 196, 0.08);
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.cover3-dock15 .cover3-daily-btn:hover,
+.cover3-dock15 .cover3-profile-btn:hover {
+  border-color: rgba(242, 210, 148, 0.62);
+}
+
+.cover3-foot15 {
+  gap: 8px;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(232, 198, 134, 0.18);
+}
+
+.cover3-foot-btn15 {
+  background: rgba(16, 39, 52, 0.68);
+  border: 1px solid rgba(218, 185, 125, 0.24);
+  border-radius: 10px;
+  color: #f3e4c3;
+}
+
+.cover3-foot-btn15:hover {
+  border-color: rgba(242, 210, 148, 0.55);
+  background: rgba(24, 56, 73, 0.84);
+}
+
 /* --- Portrait compact (iPhone SE / <= 700px hauteur) --- */
 @media (max-height: 700px) and (orientation: portrait) {
   .cover3.cover3-poster15 {

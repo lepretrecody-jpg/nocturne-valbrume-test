@@ -287,7 +287,7 @@ function getDailyPool152() {
   const storyIds = typeof chapterIds !== "undefined" ? new Set(chapterIds.slice(0, 5)) : new Set();
   for (let k = 0; k < CAT.length; k++) {
     const d = CAT[k];
-    if (!d || d.black || d.prereq || d.id === "douane-001") continue;
+    if (!d || d.black || d.level === 4 || d.prereq || d.id === "douane-001") continue;
     if (d.mode === "courrier" || d.mode === "marees" || d.mode === "campagne") continue;
     if (!d.mode && storyIds.has(d.id)) continue;
     pool.push(k);
@@ -369,6 +369,7 @@ function act(action) {
     return storage();
   if(a==="ville")return ouvre16();if(a==="retour16")return rentre16();
   if(postAction98(a,b)||extraAction(a,b)||officeAction(a,b))return;
+  const wasModalOpenBeforeAct17 = Boolean(dlg && dlg.open);
   if (
     dlg.open &&
     !["review", "restore", "import", "export", "replace", "retry", "resetProfile3Step2", "onboardStep16"].includes(a)
@@ -535,7 +536,7 @@ function act(action) {
       sound();
       render();
       return;
-    case "enterHub3":
+    case "enterHub3": {
       if (dlg && dlg.open) closePanel();
       restoreUnlockedActiveIfNeeded();
       coverView3 = "office";
@@ -544,7 +545,11 @@ function act(action) {
       sound();
       render();
       news11();
+      if (!wasModalOpenBeforeAct17 && typeof maybeStartOnboarding16 === "function") {
+        maybeStartOnboarding16();
+      }
       return;
+    }
     case "openOnboarding16":
       if (typeof openOnboarding16 === "function") openOnboarding16(0);
       return;

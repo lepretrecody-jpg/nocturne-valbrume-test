@@ -54,7 +54,7 @@ function end96(z){
  if(D.mode==='marees')return '<div class="chartPanel">'+chart(fragmentCount())+'<b>Carte marine · '+fragmentCount()+' / 3 fragments</b></div>'+(fragmentCount()===3?primary('lastLetter','Lire la lettre finale'):primary('tides','Assembler les fragments'))+wide('home','Bureau')
 }
 function border96(d,L){
- const pattern=d.mode==='campagne'?['l5 4 5 -4','h8v4h-8Z','q5 7 10 0'][(d.campaignOrder||6)-6]||'l5 4 5 -4':d.black?['l4 4 4 -4','h7v4h-7Z','q5 7 10 0'][d.black-1]:d.bank14?(d.bank14<4?'v5h5v-5':'q5 7 10 0'):['l4 4 4 -4','v5m4 -5v5','q4 8 8 0','l4 5 4 -5','h10v3h-10Z','q3 6 6 0','h4v4h4','q3 5 6 0t6 0','l4 4 4 -4 4 4','l5 4 5 -4'][d.mode==="courrier"?d.day-1:[...freeKeys,...tideKeys].indexOf(idIndex.get(d.id))];
+ const pattern=d.mode==='campagne'?['l5 4 5 -4','h8v4h-8Z','q5 7 10 0'][(d.campaignOrder||6)-6]||'l5 4 5 -4':d.black?['l4 4 4 -4','h7v4h-7Z','q5 7 10 0'][d.black-1]:d.bank14?(d.bank14<4?'v5h5v-5':'q5 7 10 0'):['l4 4 4 -4','v5m4 -5v5','q4 8 8 0','l4 5 4 -5','h10v3h-10Z','q3 6 6 0','h4v4h4','q3 5 6 0t6 0','l4 4 4 -4 4 4','l5 4 5 -4'][Math.max(0,d.mode==="courrier"?d.day-1:[...freeKeys,...tideKeys].indexOf(idIndex.get(d.id)))%10];
  const trim=d.mode!=='marees'?'':rep(d.rooms.length,i=>{
   let x=i*60;
   if(d.level===1)return '<g transform="translate('+x+' '+(L-8)+')"><path d="M0 3H60" stroke="#96592b" stroke-width="7"/><path d="M0 3H60" stroke="#eec586" stroke-width="5" stroke-dasharray="5 2"/><circle cx="30" cy="3" r="5" fill="#79502f" stroke="#ffe8a6"/></g>';
