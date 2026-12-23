@@ -3,7 +3,7 @@
  */
 const root=new URL(self.registration.scope);
 const prefix="nocturne-valbrume-"+encodeURIComponent(root.pathname)+":";
-const key=prefix+"v100j18f2b7";
+const key=prefix+"v100j19a8d3";
 const files = [
   "./",
   "./index.html",

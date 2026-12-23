@@ -1698,3 +1698,53 @@ body .office.salon17 .footline #offline {
 .contrast .campaign-chap-desc18 {
   color: #ffffff;
 }
+
+/* --- Jalon 19 : Décors nocturnes dédiés au Chapitre II (L'heure d'ombre) --- */
+.game.game-ch2-19 {
+  background: radial-gradient(ellipse at 50% 8%, rgba(42, 78, 114, 0.28), transparent 58%);
+}
+
+.game.game-ch2-19 .map {
+  background: linear-gradient(150deg, #162a3d 0%, #0d1d2d 58%, #1a2434 100%);
+  border: 1.5px solid rgba(162, 206, 236, 0.45);
+  box-shadow: 0 0 0 2px #09131d, 0 0 0 3.5px rgba(216, 150, 104, 0.4), 0 14px 32px rgba(0, 0, 0, 0.52);
+  color: #e6f2fa;
+}
+
+.game.game-ch2-19 .grid .cell i,
+.game.game-ch2-19 .grid .cell em {
+  color: #b7dcf5;
+  text-shadow: 0 1px 2px rgba(4, 12, 22, 0.9);
+}
+
+.game.game-ch2-19 .ch2-floor19 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.game.game-ch2-19 .surface {
+  display: none;
+}
+
+.game.game-ch2-19 .statement {
+  background: linear-gradient(160deg, #eff5fa, #dce7f0);
+  border-left: 4px solid #6b9ec2;
+  color: #0e2030;
+}
+
+.game.game-ch2-19 header {
+  color: #dcedfa;
+}
+
+.contrast .game.game-ch2-19 .map {
+  background: #000000;
+  border: 2px solid #ffffff;
+  box-shadow: none;
+}
+
+.contrast .game.game-ch2-19 .ch2-floor19 {
+  display: none;
+}
