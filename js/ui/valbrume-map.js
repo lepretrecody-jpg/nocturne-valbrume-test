@@ -80,7 +80,8 @@ function acces16(k){
   return ['Pli du '+plus98(profile[route13(k).calendar].start,d.day-1).split('-').reverse().join('/')+' · Voir l’album','album98:'+route13(k).order]
  }
  const j=idIndex.get(d.prereq)??(k===12?4:k-1)
- return ['Classer « '+titleAt(j)+' » · '+(d.prereq?'Voir les Marées':'Voir la campagne'),d.prereq?'tides':'campaign']
+ const isTidePrereq=d.mode==='marees';
+ return ['Classer « '+titleAt(j)+' » · '+(isTidePrereq?'Voir les Marées':'Voir la campagne'),isTidePrereq?'tides':'campaign']
 }
 function bouton16(a,t,extra=''){return '<button type="button" data-ville="'+a+'" '+extra+'>'+t+'</button>'}
 function ligne16(k){

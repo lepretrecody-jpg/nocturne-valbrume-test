@@ -222,6 +222,7 @@ function storage() {
           ),
         )
         .join("") +
+      wide("openOnboarding16", "Revoir la démo des règles (3 étapes)") +
       wide("close", "Fermer"),
   );
 }
@@ -287,7 +288,7 @@ function getDailyPool152() {
   for (let k = 0; k < CAT.length; k++) {
     const d = CAT[k];
     if (!d || d.black || d.prereq || d.id === "douane-001") continue;
-    if (d.mode === "courrier" || d.mode === "marees") continue;
+    if (d.mode === "courrier" || d.mode === "marees" || d.mode === "campagne") continue;
     if (!d.mode && storyIds.has(d.id)) continue;
     pool.push(k);
   }
@@ -370,7 +371,7 @@ function act(action) {
   if(postAction98(a,b)||extraAction(a,b)||officeAction(a,b))return;
   if (
     dlg.open &&
-    !["review", "restore", "import", "export", "replace", "retry", "resetProfile3Step2"].includes(a)
+    !["review", "restore", "import", "export", "replace", "retry", "resetProfile3Step2", "onboardStep16"].includes(a)
   )
     closePanel();
   if(moving>=0&&!["cell","force","pick","zoom","pan"].includes(a)){stopMove();if(a==="cancelMove"||a==="undo")return}
@@ -381,7 +382,7 @@ function act(action) {
       return;
     case "campaign":
       library();
-      setDialogIntro14("Cinq enquêtes liées par un registre disparu, à résoudre dans l’ordre.", true);
+      setDialogIntro14("Huit enquêtes progressives liées par un registre disparu, à résoudre dans l’ordre.", true);
       return;
     case "watch":
       library(true);
@@ -544,6 +545,17 @@ function act(action) {
       render();
       news11();
       return;
+    case "openOnboarding16":
+      if (typeof openOnboarding16 === "function") openOnboarding16(0);
+      return;
+    case "onboardStep16":
+      if (typeof openOnboarding16 === "function") openOnboarding16(i || 0);
+      return;
+    case "onboardSkip16":
+    case "onboardFinish16":
+      if (typeof markOnboardingDone16 === "function") markOnboardingDone16();
+      closePanel();
+      return;
     case "coverRules15":
       panel(
         "Les règles",
@@ -554,6 +566,7 @@ function act(action) {
           '<li class="rule-card14"><span class="rule-num14" aria-hidden="true">3</span><div><strong>« À côté » = bord commun sans mur</strong><p>Haut, bas, gauche ou droite dans la même pièce ; jamais en diagonale.</p></div></li>' +
           '</ol>' +
           '<p>Le sol est toujours accessible ; certains meubles sont accessibles et d’autres font obstacle. Les croix ivoire signalent les axes occupés.</p>' +
+          wide("openOnboarding16", "Revoir la démo illustrée (3 étapes)") +
           wide("enterHub3", "Ouvrir le bureau") +
           primary("close", "Compris"),
       );
@@ -770,6 +783,7 @@ function act(action) {
             .join("") +
           "</div>" +
           "<p>Les croix ivoire signalent les axes occupés sans valider vos déductions. Retouchez un pion pour le déplacer sur son axe.</p>" +
+          wide("openOnboarding16", "Revoir la démo illustrée (3 étapes)") +
           wide("guide", "Ouvrir l’exercice guidé") +
           (!home && S.phase === "play" ? wide("list", "Plan en liste") : "") +
           primary("close", "Compris"),

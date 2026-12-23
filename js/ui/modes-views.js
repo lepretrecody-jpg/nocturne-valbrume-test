@@ -9,7 +9,8 @@ function nextFree(l){
 function levels(){
  panel('Jeu libre','<p class="panel-intro14">Choisissez librement votre difficulté, des grilles 6×6 aux Dossiers noirs 9×9.</p><div class="routes">'+freeLevels.map(l=>{const desc=l===4?'Aucun placement évident. À vous de croiser les témoignages.':'';
   const ks=freeSet(l),k=nextFree(l),s=state96(k);
-  return btn('level:'+l,(l===4?seal15():'')+'<span class="routeHead"><b>'+levelNames[l]+'</b><span>'+(l===4?'Dossiers noirs · ':'')+ks.filter(j=>profile.games[j]?.record).length+' / '+ks.length+' classés</span></span><span>'+desc+'</span><strong>'+(s==='En cours'?'Reprendre':s==='Classé'?'Rejouer':'Commencer')+' · '+titleAt(k)+' ›</strong>','route r'+l)
+  const synMarkup=typeof renderFreeSynopsisCard16==='function'?renderFreeSynopsisCard16(k,true):'';
+  return btn('level:'+l,(l===4?seal15():'')+'<span class="routeHead"><b>'+levelNames[l]+'</b><span>'+(l===4?'Dossiers noirs · ':'')+ks.filter(j=>profile.games[j]?.record).length+' / '+ks.length+' classés</span></span>'+(desc?'<span>'+desc+'</span>':'')+synMarkup+'<strong>'+(s==='En cours'?'Reprendre':s==='Classé'?'Rejouer':'Commencer')+' · '+titleAt(k)+' ›</strong>','route r'+l)
  }).join('')+'</div>'+wide('browse','Choisir un dossier')+banks14.map((ks,i)=>'<p class="caption10">'+chapters[ks[0]][1]+' · '+ks.filter(k=>profile.games[k]?.record).length+' / '+ks.length+'</p>').join(''))
 }
 function launchFree(k){
@@ -19,7 +20,7 @@ function launchFree(k){
 }
 function registry(){
  const group=ks=>ks.filter(k=>profile.games[k]?.record).length+' / '+ks.length;
- return '<div class="registry">'+[['Campagne',chapterIds.slice(0,5).map(id=>idIndex.get(id))],['Gardes',chapterIds.slice(5).map(id=>idIndex.get(id))],['Hors-série',[customKey]],['Marées',tideKeys],...freeLevels.map(i=>['Libre · '+levelNames[i],freeSet(i)])].map(([label,keys])=>'<div>'+label+' <b>'+group(keys)+'</b></div>').join('')+'</div>'
+ return '<div class="registry">'+[['Campagne',campaignIds.map(id=>idIndex.get(id))],['Gardes',chapterIds.slice(5).map(id=>idIndex.get(id))],['Hors-série',[customKey]],['Marées',tideKeys],...freeLevels.map(i=>['Libre · '+levelNames[i],freeSet(i)])].map(([label,keys])=>'<div>'+label+' <b>'+group(keys)+'</b></div>').join('')+'</div>'
 }
 function compass(){
  return '<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="#163340" stroke="#f4cb82" stroke-width="3"/><g stroke="#c69d63">'+rep(24,j=>'<path transform="rotate('+j*15+' 28 28)" d="M28 5v4"/>')+'</g><g transform="rotate(32 28 28)"><path fill="#f3ddb0" d="M28 7L34 28L28 49L22 28Z"/><path fill="#bd5534" d="M28 7L34 28H22Z"/></g><circle cx="28" cy="28" r="3" fill="#fbe6b2"/></svg>'
@@ -45,11 +46,15 @@ function chapterDoor(){
 }
 function end96(z){
  if(D.mode==="courrier")return end98(z);
+ if(D.mode==='campagne'){
+  const pos=campaignIds.indexOf(D.id),nextId=pos>=0?campaignIds[pos+1]:null,nextK=nextId?idIndex.get(nextId):null;
+  return (nextK!=null?primary('open:'+nextK,'Affaire suivante · '+titleAt(nextK)):primary('epilogue','Lire l’épilogue'))+wide('campaign','La campagne')+wide('home','Voir mon bureau');
+ }
  if(D.mode==='libre')return primary('level:'+D.level,'Même difficulté · '+levelNames[D.level])+wide('free','Changer de niveau')+wide('home','Bureau');
  if(D.mode==='marees')return '<div class="chartPanel">'+chart(fragmentCount())+'<b>Carte marine · '+fragmentCount()+' / 3 fragments</b></div>'+(fragmentCount()===3?primary('lastLetter','Lire la lettre finale'):primary('tides','Assembler les fragments'))+wide('home','Bureau')
 }
 function border96(d,L){
- const pattern=d.black?['l4 4 4 -4','h7v4h-7Z','q5 7 10 0'][d.black-1]:d.bank14?(d.bank14<4?'v5h5v-5':'q5 7 10 0'):['l4 4 4 -4','v5m4 -5v5','q4 8 8 0','l4 5 4 -5','h10v3h-10Z','q3 6 6 0','h4v4h4','q3 5 6 0t6 0','l4 4 4 -4 4 4','l5 4 5 -4'][d.mode==="courrier"?d.day-1:[...freeKeys,...tideKeys].indexOf(idIndex.get(d.id))];
+ const pattern=d.mode==='campagne'?['l5 4 5 -4','h8v4h-8Z','q5 7 10 0'][(d.campaignOrder||6)-6]||'l5 4 5 -4':d.black?['l4 4 4 -4','h7v4h-7Z','q5 7 10 0'][d.black-1]:d.bank14?(d.bank14<4?'v5h5v-5':'q5 7 10 0'):['l4 4 4 -4','v5m4 -5v5','q4 8 8 0','l4 5 4 -5','h10v3h-10Z','q3 6 6 0','h4v4h4','q3 5 6 0t6 0','l4 4 4 -4 4 4','l5 4 5 -4'][d.mode==="courrier"?d.day-1:[...freeKeys,...tideKeys].indexOf(idIndex.get(d.id))];
  const trim=d.mode!=='marees'?'':rep(d.rooms.length,i=>{
   let x=i*60;
   if(d.level===1)return '<g transform="translate('+x+' '+(L-8)+')"><path d="M0 3H60" stroke="#96592b" stroke-width="7"/><path d="M0 3H60" stroke="#eec586" stroke-width="5" stroke-dasharray="5 2"/><circle cx="30" cy="3" r="5" fill="#79502f" stroke="#ffe8a6"/></g>';
@@ -101,7 +106,9 @@ function browse(level,offset=0){
  rayon10=level;
  const z=summary(profile),links=freeSet(level).map(k=>{
   const d=CAT[k],n=d.rooms.length;
-  return btn('freestart:'+k,(d.black?scene(k,'tile15'):d.hill?'<i class="cobalt10" aria-label="Les hauteurs">★</i>':'')+'<span><b>'+titleAt(k)+'</b><small>'+chapters[k][1]+' · '+n+' × '+n+' · '+state96(k)+'</small></span><i aria-hidden="true">›</i>','row10')
+  const syn=typeof getFreeSynopsis16==='function'?getFreeSynopsis16(k):null;
+  const esc=typeof escapeName==='function'?escapeName:s=>String(s);
+  return btn('freestart:'+k,(d.black?scene(k,'tile15'):d.hill?'<i class="cobalt10" aria-label="Les hauteurs">★</i>':'')+'<span><b>'+titleAt(k)+'</b><small>'+(syn?esc(syn.placeTime):chapters[k][1])+' · '+n+' × '+n+' · '+state96(k)+'</small>'+(syn?'<em class="free-syn-row16">'+esc(syn.short)+'</em>':'')+'</span><i aria-hidden="true">›</i>','row10 has-syn16')
  }).join('');
  panel('Choisir un dossier','<div class="tabs10">'+freeLevels.map(i=>btn('rayon:'+i,levelNames[i],'',pressed(i===level))).join('')+'</div><div class="group10">'+links+'</div><p class="caption10">★ Les hauteurs · '+z.hills.size+' / 5 classés<br>Jeu libre · '+z.free.size+' / '+freeKeys.length+' classés</p>'+wide('free','Retour aux niveaux'));
  dlg.scrollTop=offset

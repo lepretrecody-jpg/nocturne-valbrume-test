@@ -54,8 +54,20 @@
     return false;
   }
 
+  function isStandaloneNoManifest() {
+    try {
+      const proto = global.location && global.location.protocol;
+      if (proto === 'file:') return true;
+      if ((proto === 'http:' || proto === 'https:') && !doc.querySelector('link[rel="manifest"]')) {
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
   function decodeSheet(filename) {
     if (!filename || SECONDARY_SHEETS.indexOf(filename) === -1) return Promise.resolve(false);
+    if (isStandaloneNoManifest()) return Promise.resolve(false);
     if (decodedCache.has(filename)) return decodedCache.get(filename);
     const p = new Promise((resolve) => {
       try {
@@ -98,6 +110,10 @@
       if (main.querySelector('.game')) {
         tokens.push('surface');
         if (main.querySelector('.coastal')) tokens.push('coastal');
+        if (main.querySelector('.portrait.extra')) {
+          tokens.push('extra');
+          decodeSheet('new.webp');
+        }
         decodeSheet('portraits.webp');
       } else if (main.querySelector('.office')) {
         tokens.push('surface');

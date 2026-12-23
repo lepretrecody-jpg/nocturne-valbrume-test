@@ -2,27 +2,12 @@
  * Couche additive : diffère le décodage des planches .webp hors écran sans toucher au moteur Murdoku.
  */
 
-html[data-ram-lazy="1"] .surface,
-html[data-ram-lazy="1"] .surface.coastal {
+html[data-ram-lazy="1"]:not([data-ram-active~="surface"]) .surface {
   background-image: none;
 }
 
-html[data-ram-lazy="1"][data-ram-active~="surface"] .surface {
-  background-image: url("./sols.webp");
-  background-size: 200% 200%;
-}
-
-html[data-ram-lazy="1"][data-ram-active~="coastal"] .surface.coastal {
-  background-image: url("./rivages.webp");
-}
-
-html[data-ram-lazy="1"] .portrait.extra {
+html[data-ram-lazy="1"]:not([data-ram-active~="coastal"]) .surface.coastal {
   background-image: none;
-}
-
-html[data-ram-lazy="1"][data-ram-active~="extra"] .portrait.extra {
-  background-image: url("./new.webp");
-  background-size: 300% 200%;
 }
 
 /* --- Bouton Défi du jour sur l'écran d'ouverture --- */

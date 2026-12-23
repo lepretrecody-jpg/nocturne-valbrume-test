@@ -52,9 +52,12 @@ const locations12={
  'tram-miroirs':[6,'vitrines',.50,'verre',329.63,'velours'],
  'tram-cadrans':[4,'laiton',.52,'horloge',246.94,'bois'],
  'tram-cinema':[2,'velours',.52,'velours',220,'piano'],
- 'tram-depot':[0,'verrière',.56,'bois',246.94,'eau']
+ 'tram-depot':[0,'verrière',.56,'bois',246.94,'eau'],
+ 'valbrume-013':[2,'beffroi',.55,'horloge',293.66,'bois'],
+ 'valbrume-014':[4,'chantier naval',.56,'eau',246.94,'bois'],
+ 'valbrume-015':[11,'phare de la Passe',.60,'eau',196,'piano']
 };
-const room12=k=>locations12[k<0?'bureau':CAT[k].id];
+const room12=k=>locations12[k<0?'bureau':CAT[k]?.id]||locations12.bureau;
 
 // Progressions nocturnes douces (piano feutré · Ré mineur / Fa majeur / Sol mineur)
 const NOCTURNE_CHORDS=[

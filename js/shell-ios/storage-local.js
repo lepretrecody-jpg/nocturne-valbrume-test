@@ -56,6 +56,7 @@
   const api = Object.freeze({
     PROFILE_KEY: 'nocturne_profile_v1',
     DAILY_KEY: 'nocturne_daily_v1',
+    ONBOARDING_KEY: 'nocturne_onboarding_v1_done',
     getItem,
     setItem,
     removeItem,

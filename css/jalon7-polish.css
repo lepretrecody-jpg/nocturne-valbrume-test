@@ -993,3 +993,346 @@ body .office.salon17 .footline #offline {
 .contrast body .office.salon17 .footline #offline {
   color: #ffffff;
 }
+
+/* ============================================================================
+ * JALON 16 : Synopsis mode libre, Onboarding 3 étapes, Portraits fallback &
+ *            Grille compacte 3+ suppositions (.notes-grid16) + aperçu
+ * ============================================================================ */
+
+/* --- Axe 1 : Synopsis en mode libre --- */
+.free-synopsis16 {
+  display: block;
+  margin-top: 4px;
+  text-align: left;
+}
+
+.free-synopsis16.is-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  margin: 4px 0 6px;
+  border-radius: 7px;
+  background: rgba(8, 22, 31, 0.58);
+  border-left: 2.5px solid #e4bf82;
+}
+
+.free-syn-meta16 {
+  display: block;
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e4bf82;
+  font-weight: 600;
+}
+
+.free-syn-hook16 {
+  display: block;
+  font: 400 0.84rem/1.32 Georgia, serif;
+  color: #f0e6cf;
+  margin: 0;
+}
+
+.free-syn-row16 {
+  display: block;
+  margin-top: 3px;
+  font-style: normal;
+  font: 400 0.8rem/1.3 Georgia, serif;
+  color: #ddd2b8;
+  white-space: normal;
+}
+
+.row10.has-syn16 {
+  align-items: flex-start;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+.case-synopsis16 {
+  width: 100%;
+  margin: 2px 0 4px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(12, 31, 42, 0.9);
+  border: 1px solid rgba(228, 191, 130, 0.34);
+  border-left: 3.5px solid #e4bf82;
+  text-align: left;
+}
+
+.case-syn-head16 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.case-syn-pill16 {
+  font-size: 0.71rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #e4bf82;
+}
+
+.case-syn-more16 {
+  min-height: 30px;
+  min-width: 44px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  background: rgba(24, 54, 68, 0.85);
+  border: 1px solid rgba(228, 191, 130, 0.38);
+  color: #f6e7c5;
+}
+
+.case-syn-text16 {
+  margin: 0;
+  font: 400 0.86rem/1.34 Georgia, serif;
+  color: #eee4ce;
+}
+
+.case-syn-text16 strong {
+  color: #fff6df;
+  font-weight: 600;
+}
+
+/* --- Axe 4 : Parcours de découverte au premier lancement (.onboard16) --- */
+.onboard16 {
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+
+.onboard-kicker16 {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e4bf82;
+  font-weight: 700;
+}
+
+.onboard-svg16 {
+  width: min(100%, 300px);
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+.onboard-title16 {
+  margin: 2px 0 0;
+  font: 600 1.24rem/1.2 Georgia, serif;
+  color: #fff4d8;
+}
+
+.onboard-body16 {
+  margin: 0;
+  font: 400 0.94rem/1.45 system-ui, -apple-system, sans-serif;
+  color: #e8e1d0;
+  text-align: left;
+}
+
+.onboard-dots16 {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.onboard-dot16 {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(228, 191, 130, 0.28);
+  border: 1px solid rgba(228, 191, 130, 0.55);
+}
+
+.onboard-dot16.is-active {
+  width: 22px;
+  border-radius: 999px;
+  background: #e4bf82;
+}
+
+.onboard-actions16 {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.onboard-actions16 > button {
+  flex: 1;
+  min-height: 46px;
+}
+
+.onboard-foot16 {
+  display: flex;
+  justify-content: center;
+}
+
+.onboard-skip16 {
+  min-height: 44px;
+  padding: 6px 18px;
+  color: #d6cbb3;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* --- Axe 5 : Fallback portrait monogramme Art Déco --- */
+.portrait.portrait-fallback16 {
+  background-image: none !important;
+  background: var(--fb-bg, #274957);
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.portrait.portrait-fallback16 svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: static;
+  box-shadow: none;
+  animation: none;
+}
+
+/* --- Axe 6 : Cases avec 3+ suppositions (.notes-grid16) & aperçu --- */
+.cell strong.notes-box16 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 3px);
+  max-height: calc(100% - 3px);
+  padding: 1px 2px;
+  background: rgba(255, 248, 228, 0.94);
+  color: #10212b;
+  border: 1px solid rgba(16, 33, 43, 0.45);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  z-index: 2;
+}
+
+.notes-grid16 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px 2px;
+  width: 100%;
+  align-items: center;
+  justify-items: center;
+  line-height: 1.05;
+}
+
+.notes-grid16.n3,
+.notes-grid16.n4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-size: clamp(7.5px, 1.9vw, 10px);
+}
+
+.notes-grid16.n6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  font-size: clamp(6.8px, 1.65vw, 9px);
+}
+
+.notes-grid16.n7plus {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  font-size: clamp(6.2px, 1.45vw, 8.2px);
+}
+
+.note-chip16 {
+  display: inline-block;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #10212b;
+  white-space: nowrap;
+}
+
+.note-chip16.is-excl {
+  color: #842622;
+}
+
+.notes-preview16 {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 30;
+  max-width: min(92vw, 440px);
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(11, 27, 37, 0.96);
+  color: #fff6df;
+  border: 1.5px solid #e4bf82;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  font: 600 0.84rem/1.35 system-ui, -apple-system, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Accessibilité .contrast (AAA), .large (200 %), .still */
+.contrast .case-synopsis16,
+.contrast .free-synopsis16.is-compact,
+.contrast .notes-preview16 {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.contrast .case-syn-pill16,
+.contrast .free-syn-meta16,
+.contrast .free-syn-hook16,
+.contrast .free-syn-row16,
+.contrast .case-syn-text16,
+.contrast .case-syn-text16 strong {
+  color: #ffffff;
+}
+
+.contrast .cell strong.notes-box16 {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+.contrast .note-chip16,
+.contrast .note-chip16.is-excl {
+  color: #000000;
+}
+
+.large .case-syn-head16,
+.large .onboard-actions16 {
+  flex-wrap: wrap;
+}
+
+.large .notes-grid16.n3,
+.large .notes-grid16.n4 {
+  font-size: 9px;
+}
+
+.large .notes-grid16.n6,
+.large .notes-grid16.n7plus {
+  font-size: 7.5px;
+}
+
+/* --- Jalon 16.1 : Compacité verticale du bandeau synopsis sur petits écrans portrait --- */
+@media (max-height: 700px) and (orientation: portrait) {
+  html:not(.large) .case-synopsis16 {
+    padding: 4px 8px;
+    margin: 1px 0 2px;
+  }
+  html:not(.large) .case-syn-head16 {
+    margin-bottom: 1px;
+  }
+  html:not(.large) .case-syn-more16 {
+    min-height: 26px;
+    padding: 1px 7px;
+    font-size: 0.72rem;
+  }
+  html:not(.large) .case-syn-text16 {
+    font-size: 0.78rem;
+    line-height: 1.24;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

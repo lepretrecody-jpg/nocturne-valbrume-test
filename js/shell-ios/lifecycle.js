@@ -87,6 +87,7 @@ function bootApp() {
   }
  }catch(e){blocked=e.message.includes("onglet")?e.message:"Progression non enregistrée"}
  warn();render();
+ if (typeof maybeStartOnboarding16 === 'function') maybeStartOnboarding16();
   const isCapNative = Boolean(
     (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) ||
     window.NocturneIOS?.isNative

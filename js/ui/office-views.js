@@ -186,7 +186,7 @@ function bilan(){
  (idx===12?'<br>Souvenir de la douane · clé de cuivre.':'')+'</div>'+
  (items.some(a=>a.id==='all')?'<p>Volume I achevé · Une lettre de Rose vous attend.</p>':'')+
  (items.length||rank||D.mode==='courrier'?wide('rewards11','Voir mes récompenses'+(items.length?' · '+items.map(a=>a.name).join(' · '):'')):'')+
- (D.mode?end96(z):(idx<4?primary('open:'+(idx+1),'Affaire suivante · '+titleAt(idx+1)):idx===4?primary('epilogue','Lire l’épilogue'):primary('watch','Affaires de garde'))+wide('home','Voir mon bureau'))+
+ (D.mode?end96(z):(idx<4?primary('open:'+(idx+1),'Affaire suivante · '+titleAt(idx+1)):idx===4?(idIndex.has('valbrume-013')?primary('open:'+idIndex.get('valbrume-013'),'Affaire suivante · '+titleAt(idIndex.get('valbrume-013')))+wide('epilogue','Lire l’épilogue'):primary('epilogue','Lire l’épilogue')):primary('watch','Affaires de garde'))+wide('home','Voir mon bureau'))+
  '<div>'+performanceLine(S.results.at(-1))+'</div>'+wide('replay','Revoir la conclusion')+wide('reset','Rejouer ce dossier')
 }
 
@@ -211,7 +211,8 @@ function totals11(z){
 }
 function career11(){
  const z=summary(profile),next=ranks[z.grade+1],c=profile.card;
- const groups=[['campaign','Campagne',z.campaign.size,campaignIds.length],['watch','Gardes',z.watch.size,watchIds.length],['custom11','Douane',+z.credits.has(CAT[customKey].id),1],['free','Jeu libre',z.free.size,freeKeys.length],['tides','Marées',z.tides.size,tideKeys.length],['post98','Courrier',z.letters.size,letters98.length]];
+ const campDone16=campaignIds.filter(id=>profile.games[idIndex.get(id)]?.record).length;
+ const groups=[['campaign','Campagne',campDone16,campaignIds.length],['watch','Gardes',z.watch.size,watchIds.length],['custom11','Douane',+z.credits.has(CAT[customKey].id),1],['free','Jeu libre',z.free.size,freeKeys.length],['tides','Marées',z.tides.size,tideKeys.length],['post98','Courrier',z.letters.size,letters98.length]];
  panel('Ma carrière','<div class="page11">'+totals11(z)+'<div class="next11">'+target(z)+(next?'<br><b>'+next[2]+'</b>':'')+'</div>'+btn('objet12:'+z.grade,badge12(z.grade,false)+'<span>Voir en grand<br><b>'+ranks[z.grade][2]+' ›</b></span>','souvenir12')+wide('mail','Lettres de Rose · Relire')+'<h3>Mes enquêtes</h3><div class="six11">'+groups.map(([a,t,n,m])=>btn(a,'<b>'+t+'</b><span>'+n+'/'+m+' ›</span>')).join('')+'</div><p>Chaque dossier compte une fois, même avec aide. Le volume I réunit la campagne et les gardes.</p><h3>Les grades</h3>'+ranks.map(([n,t,g],i)=>i<=z.grade?btn('objet12:'+i,'<strong>'+n+'</strong><span><b>'+t+'</b><br>'+g+'</span>›','step11 unlocked12 '+(i===z.grade?'here':'')):'<div class="step11"><strong>'+n+'</strong><span><b>'+t+'</b><br>'+g+'</span></div>').join('')+wide('ledger','Ouvrir le registre')+'</div>')
 }
 function letters(){

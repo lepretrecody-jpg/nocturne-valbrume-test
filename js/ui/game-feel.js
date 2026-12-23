@@ -15,7 +15,7 @@
   const PRESS_SELECTOR =
     'button.primary, .faces button, .tools button, .cover3 button, .profile3 button, .office button, header button';
   const LIGHT_ACTIONS =
-    /^(pick:|mode:|scope:|enterHub3|openProfile3|cover3|setBadge3:|setFace3:|profileTab3:|toggleSound14|coverRules15|dailyStart3|dailyChallenge3|dailyCopySummary3|identity|roster|cabinet|ledger|post98|tides|ville|zoom|clear|hint:|settings|storage|campaign|watch|free|archive|files|fair)/;
+    /^(pick:|mode:|scope:|enterHub3|openProfile3|cover3|setBadge3:|setFace3:|profileTab3:|toggleSound14|coverRules15|openOnboarding16|onboardStep16:|onboardSkip16|onboardFinish16|dailyStart3|dailyChallenge3|dailyCopySummary3|identity|roster|cabinet|ledger|post98|tides|ville|zoom|clear|hint:|settings|storage|campaign|watch|free|archive|files|fair)/;
   const SEAL_ACTIONS = /^(accuse|confirm|resetProfile3Confirm)$/;
   const ENGINE_HAPTIC_ACTIONS = /^(cell:|undo|redo|remove)$/;
 

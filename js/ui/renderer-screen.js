@@ -163,9 +163,12 @@ function render() {
   } else if (S.phase === "play") {
     root.querySelector(".game .map .grid .room-tags13")?.remove();
     root.querySelector(".game .panel .tool-tip14")?.remove();
+    root.querySelector(".game .case-synopsis16")?.remove();
     game();
     syncPersistentRoomLabels();
     syncToolTip14();
+    if (typeof syncFreeSynopsisBanner16 === "function") syncFreeSynopsisBanner16();
+    if (typeof syncMultiNotes16 === "function") syncMultiNotes16();
   }
   else {
     let i = S.page,

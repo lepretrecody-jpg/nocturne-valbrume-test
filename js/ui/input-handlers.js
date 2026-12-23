@@ -121,5 +121,64 @@ document.addEventListener("pointerup", (e) => {
   cancelDrag(false);
 });
 window.addEventListener("pointercancel", cancelDrag);
+
+let notesPressTimer16 = null;
+let notesTouch16 = null;
+document.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const cell = e.target?.closest?.(".cell.has-multi-notes16");
+  if (cell && typeof showNotesPreview16 === "function") showNotesPreview16(cell);
+});
+document.addEventListener("pointerout", (e) => {
+  if (e.pointerType !== "mouse") return;
+  if (e.target?.closest?.(".cell.has-multi-notes16") && typeof hideNotesPreview16 === "function") {
+    hideNotesPreview16();
+  }
+});
+document.addEventListener("pointerdown", (e) => {
+  clearTimeout(notesPressTimer16);
+  notesPressTimer16 = null;
+  notesTouch16 = null;
+  if (e.pointerType === "mouse") return;
+  if (typeof hideNotesPreview16 === "function") hideNotesPreview16();
+  if (!e.isPrimary) return;
+  const cell = e.target?.closest?.(".cell.has-multi-notes16");
+  if (cell && typeof showNotesPreview16 === "function") {
+    const touchState = { id: e.pointerId, x: e.clientX, y: e.clientY, cell, fired: false };
+    notesTouch16 = touchState;
+    notesPressTimer16 = setTimeout(() => {
+      notesPressTimer16 = null;
+      if (notesTouch16 !== touchState) return;
+      touchState.fired = true;
+      suppress = Math.max(suppress, performance.now() + 550);
+      showNotesPreview16(cell, { autoHideMs: 2800 });
+    }, 420);
+  }
+}, { passive: true });
+document.addEventListener("pointermove", (e) => {
+  if (!notesTouch16 || notesTouch16.id !== e.pointerId) return;
+  if (Math.hypot(e.clientX - notesTouch16.x, e.clientY - notesTouch16.y) > 8) {
+    clearTimeout(notesPressTimer16);
+    notesPressTimer16 = null;
+    if (!notesTouch16.fired) notesTouch16 = null;
+  }
+}, { passive: true });
+document.addEventListener("pointerup", (e) => {
+  clearTimeout(notesPressTimer16);
+  notesPressTimer16 = null;
+  if (notesTouch16 && notesTouch16.id === e.pointerId) {
+    if (notesTouch16.fired) {
+      suppress = Math.max(suppress, performance.now() + 450);
+    }
+    notesTouch16 = null;
+  }
+}, { passive: true });
+document.addEventListener("pointercancel", () => {
+  clearTimeout(notesPressTimer16);
+  notesPressTimer16 = null;
+  notesTouch16 = null;
+  if (typeof hideNotesPreview16 === "function") hideNotesPreview16();
+}, { passive: true });
+
 window.addEventListener("blur", cancelDrag);
 }
