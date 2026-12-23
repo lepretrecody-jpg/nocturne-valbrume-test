@@ -1,0 +1,66 @@
+/* NOCTURNE · La minute absente — Durcissement WKWebView iOS (1.0.0)
+ * Strictement non intrusif : aucune modification des règles ni de la géométrie Murdoku.
+ */
+
+html {
+  background-color: #10212b;
+}
+
+html,
+body {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Empêche la sélection parasite et le menu contextuel iOS (callout) lors des appuis longs */
+body,
+.cover3,
+.profile3,
+.game,
+.map,
+.grid,
+.cell,
+.faces,
+.faces button,
+.tools button,
+.office,
+.screen nav,
+header,
+dialog button {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Préserve la sélection de texte dans les champs de saisie et textes de lecture */
+input,
+textarea,
+select,
+.reading97,
+.letter {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* Empêche WKWebView d'intercepter le glisser-déposer des suspects vers la grille */
+.faces button {
+  touch-action: none;
+}
+
+/* Défilement inertiel fluide sur les conteneurs internes */
+.game .viewport,
+.game .clue,
+dialog,
+.ville16 .scroll16 {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Safe-area : évite que le bandeau d'alerte ou le toast passe sous la Dynamic Island / encoche */
+#warning {
+  top: env(safe-area-inset-top);
+}
+
+#toast {
+  top: max(8%, calc(env(safe-area-inset-top) + 12px));
+}

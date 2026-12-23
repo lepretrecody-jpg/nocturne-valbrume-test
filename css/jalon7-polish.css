@@ -1,0 +1,995 @@
+/* NOCTURNE · La minute absente — Ergonomie mobile & finitions tactiles (1.0.0)
+ * Couche 100 % additive : aucune modification des règles ni de la logique Murdoku.
+ */
+
+/* --- Équilibre vertical & zone du pouce (mobile portrait) --- */
+.game {
+  gap: clamp(6px, 1.1dvh, 10px);
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+
+.game .panel {
+  gap: clamp(6px, 1.1dvh, 9px);
+}
+
+.game header {
+  gap: 6px;
+}
+
+.game header button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 9px;
+}
+
+/* --- Carte & coordonnées autour de la grille --- */
+.game .map {
+  padding: 22px 5px 5px 22px;
+  border-radius: 6px;
+  box-shadow:
+    0 10px 26px rgba(3, 12, 18, 0.42),
+    0 0 0 1px rgba(228, 191, 130, 0.34);
+}
+
+.game .cell i,
+.game .cell em {
+  color: #fae4b6;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(4, 12, 18, 0.95);
+  pointer-events: none;
+  text-align: center;
+}
+
+.game .cell i {
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+}
+
+.game .cell em {
+  left: -17px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+}
+
+.game.expanded .cell i,
+.game.expanded .cell em {
+  font-size: 11px;
+  color: #fff3d6;
+}
+
+.large .game .map {
+  padding: 25px 6px 6px 25px;
+}
+
+.large .game .cell i,
+.large .game .cell em {
+  font-size: 14px;
+  color: #fff3d6;
+}
+
+.large .game .cell i {
+  top: -21px;
+}
+
+.large .game .cell em {
+  left: -20px;
+  width: 16px;
+}
+
+/* --- Étiquettes persistantes des pièces (relais quand plaques14 est masquée) --- */
+.game .map .grid .room-tags13 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.game .map .grid .room-tag13 {
+  position: absolute;
+  display: inline-block;
+  margin: 1px 0 0 1px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(14, 33, 44, 0.9);
+  border: 1px solid rgba(250, 228, 182, 0.78);
+  color: #fff3d6;
+  font: 700 9.5px/1.12 Georgia, serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.game.expanded:not(.zoomed) .map .grid .room-tag13 {
+  font-size: 8.5px;
+  padding: 0 3px;
+}
+
+.game.zoomed .map .grid .room-tag13 {
+  font-size: 10.5px;
+  padding: 1px 5px;
+}
+
+.game.unnamed .room-tags13,
+.game.unnamed .room-tag13,
+.unnamed .room-tags13,
+.unnamed .room-tag13 {
+  display: none !important;
+}
+
+/* --- Bandeau de localisation des pièces (.rail14 / .locator15) --- */
+.game .brief96 .rail14 {
+  background: rgba(11, 27, 36, 0.94);
+  padding: 3px 4px;
+  gap: 4px;
+  border-bottom: 1px solid rgba(228, 191, 130, 0.25);
+}
+
+.game .rail14 .locator15 {
+  background: linear-gradient(180deg, #1b3a49, #122834);
+  border: 1px solid rgba(250, 228, 182, 0.72);
+  color: #fff3d6;
+  border-radius: 6px;
+  padding: 3px 7px;
+  font: 600 11.5px/1.15 system-ui, -apple-system, sans-serif;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.7);
+}
+
+.game .rail14 .locator15:active {
+  filter: brightness(1.22);
+}
+
+/* --- Netteté des surbrillances existantes (.axis, .marked, .target) --- */
+.game .grid .cell.axis {
+  background: rgba(22, 90, 98, 0.23);
+  box-shadow:
+    inset 0 0 0 0.55px rgba(22, 58, 70, 0.52),
+    inset 0 0 0 1.5px rgba(22, 90, 98, 0.14);
+}
+
+.game .grid .cell.marked {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(130, 47, 49, 0.34) 0 2px,
+    transparent 2px 6.5px
+  );
+}
+
+.game .grid .cell.target {
+  outline: 3.5px solid #822f31;
+  outline-offset: -4px;
+  box-shadow:
+    inset 0 0 0 2px #f5efdf,
+    0 0 0 1px rgba(228, 191, 130, 0.65);
+  z-index: 2;
+}
+
+.game .grid .cell.axis.target {
+  outline: 2.5px solid #e4bf82;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px rgba(130, 47, 49, 0.72);
+}
+
+/* --- Lisibilité des indices longs (.clue) --- */
+.game .clue {
+  min-height: 62px;
+  max-height: 22dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 11px;
+  gap: 8px;
+  border-left: 4px solid #c59b59;
+  border-radius: 7px;
+  box-shadow: 0 4px 14px rgba(4, 14, 22, 0.26);
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.game .clue .statement {
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+}
+
+.game .clue .statement span,
+.game .clue span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.26;
+}
+
+.game .clue .read97,
+.game .clue .pin {
+  border-radius: 7px;
+  flex: none;
+}
+
+/* --- Sélecteur de suspects (.faces) & identification du suspect actif --- */
+.game .faces {
+  gap: 5px;
+}
+
+.expanded .faces {
+  gap: 4px;
+}
+
+.game .faces button {
+  min-height: 46px;
+  border-radius: 9px;
+  border-color: #4d6770;
+  transition:
+    transform 120ms ease-out,
+    background-color 140ms ease-out,
+    border-color 140ms ease-out,
+    box-shadow 140ms ease-out;
+}
+
+.game .faces button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #1b6972, #144d54);
+  border: 2px solid #e4bf82;
+  outline: none;
+  color: #f5efdf;
+  box-shadow:
+    0 0 0 1px rgba(245, 239, 223, 0.35),
+    0 4px 12px rgba(4, 14, 22, 0.44);
+  font-weight: 700;
+}
+
+.game .faces button[aria-pressed="true"]::before {
+  color: #f5efdf;
+  text-shadow: 0 1px 4px rgba(16, 33, 43, 0.85);
+}
+
+.game .faces .done {
+  border-color: #7c6745;
+}
+
+.game .faces .done::after {
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #e4bf82;
+  color: #10212b;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* --- Barre d'outils (.tools) : confort pouce & cibles >= 44px --- */
+.game .tools {
+  gap: 5px;
+}
+
+.game .tools button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 9px;
+  transition:
+    transform 120ms ease-out,
+    background-color 140ms ease-out,
+    border-color 140ms ease-out,
+    filter 120ms ease-out;
+}
+
+.game .tools button.primary {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+}
+
+/* --- Réglages audio & contrôles de modale : cibles mobiles >= 44px --- */
+dialog label {
+  gap: 10px;
+  min-height: 48px;
+  padding: 2px 0;
+}
+
+dialog input[type="range"] {
+  min-height: 44px;
+  min-width: 132px;
+  flex: 0 1 52%;
+  margin: 0;
+  cursor: pointer;
+}
+
+dialog input[type="checkbox"] {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  flex: none;
+  cursor: pointer;
+}
+
+/* --- Focus clavier uniforme #ffac35 --- */
+.game button:focus-visible,
+dialog button:focus-visible,
+dialog input:focus-visible,
+.profile3 [role="tab"]:focus-visible,
+.profile3 [role="radio"]:focus-visible {
+  outline: 3px solid #ffac35;
+  outline-offset: -3px;
+}
+
+/* --- Stabilisation clavier virtuel sur le formulaire Profil --- */
+#p3-form,
+#p3-pseudo,
+.profile3-save {
+  scroll-margin-top: 84px;
+  scroll-margin-bottom: 136px;
+}
+
+/* --- Micro-interactions sobres (120 à 240 ms) --- */
+.gf-press {
+  transform: scale(0.965) !important;
+  filter: brightness(1.12);
+}
+
+@keyframes gf-view-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gf-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes gf-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gf-pawn-pop {
+  0% {
+    box-shadow: inset 0 0 0 2px #e4bf82, 0 0 0 0 rgba(228, 191, 130, 0.55);
+  }
+  55% {
+    box-shadow: inset 0 0 0 2px #f5efdf, 0 0 12px 2px rgba(228, 191, 130, 0.55);
+  }
+  100% {
+    box-shadow: inset 0 0 0 0.45px #23374266;
+  }
+}
+
+@keyframes gf-done-pop {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(228, 191, 130, 0.65);
+  }
+  50% {
+    transform: scale(1.045);
+    box-shadow: 0 0 0 3px rgba(228, 191, 130, 0.55);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: none;
+  }
+}
+
+@keyframes gf-seal-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(228, 191, 130, 0.72);
+    filter: brightness(1.18);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(228, 191, 130, 0);
+    filter: brightness(1);
+  }
+}
+
+.gf-view-in {
+  animation: gf-view-in 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#toast.gf-toast-in {
+  animation: gf-toast-in 180ms ease-out both;
+}
+
+dialog.gf-dialog-in[open] {
+  animation: gf-dialog-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.grid .cell.gf-pawn-pop {
+  animation: gf-pawn-pop 220ms ease-out;
+  z-index: 2;
+}
+
+.faces button.gf-done-pop {
+  animation: gf-done-pop 240ms ease-out;
+}
+
+.caseClosed.gf-seal-glow {
+  animation: gf-seal-glow 240ms ease-out;
+}
+
+/* --- Portrait compact iPhone (<= 700 px hauteur) --- */
+@media (max-height: 700px) and (orientation: portrait) {
+  html:not(.large) .game {
+    gap: 4px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom));
+  }
+
+  html:not(.large) .game .panel {
+    gap: 4px;
+  }
+
+  html:not(.large) .expanded .viewport {
+    width: min(100%, max(268px, calc(var(--h) - 324px)), 476px);
+  }
+
+  html:not(.large) .game .clue {
+    min-height: 50px;
+    max-height: 18dvh;
+    padding: 5px 8px;
+    font-size: 0.92rem;
+    line-height: 1.22;
+  }
+
+  html:not(.large) .game .faces button {
+    min-height: 44px;
+  }
+
+  html:not(.large) .game .tools {
+    gap: 4px;
+  }
+}
+
+@media (max-height: 635px) and (orientation: portrait) {
+  html:not(.large) .expanded .viewport {
+    width: min(100%, max(252px, calc(var(--h) - 296px)), 440px);
+  }
+
+  html:not(.large) .game .clue {
+    min-height: 46px;
+    max-height: 16dvh;
+    font-size: 0.86rem;
+  }
+}
+
+/* --- Paysage (>= 730 px) --- */
+@media (min-width: 730px) and (orientation: landscape) {
+  html:not(.large) .game {
+    gap: 12px 16px;
+    padding-inline: 6px;
+  }
+
+  html:not(.large) .game .panel {
+    gap: 10px;
+  }
+
+  html:not(.large) .game .clue {
+    max-height: 28dvh;
+    padding: 10px 12px;
+  }
+}
+
+/* --- Accessibilité : Texte agrandi (.large = 200 %) --- */
+.large .game {
+  gap: 8px;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.large .game .panel,
+.large .game .clue,
+.large .game .faces,
+.large .game .tools {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.large .game .clue {
+  max-height: none;
+  overflow-y: visible;
+  padding: 8px 10px;
+  line-height: 1.3;
+}
+
+.large dialog label {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.large dialog input[type="range"] {
+  flex: 1 1 100%;
+  width: 100%;
+}
+
+/* --- Accessibilité : Contraste renforcé (.contrast) --- */
+.contrast .game .map {
+  background: #000000;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.contrast .game .cell i,
+.contrast .game .cell em {
+  color: #ffffff;
+  text-shadow: none;
+}
+
+.contrast .game .map .grid .room-tag13 {
+  background: #000000;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.contrast .game .rail14 .locator15 {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  text-shadow: none;
+}
+
+.contrast .game .grid .cell.target,
+.contrast .game .grid .cell.axis.target {
+  outline: 3.5px solid #000000;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+
+.contrast .game .faces button[aria-pressed="true"] {
+  background: #10212b;
+  border: 3px solid #f5efdf;
+  box-shadow: none;
+}
+
+.contrast .game .faces .done::after {
+  background: #f5efdf;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+.contrast .game .clue {
+  border: 2px solid #000000;
+  border-left-width: 5px;
+  box-shadow: none;
+}
+
+/* --- Accessibilité : Mouvement réduit (.still & prefers-reduced-motion) --- */
+.still .gf-press,
+.still .gf-view-in,
+.still #toast.gf-toast-in,
+.still dialog.gf-dialog-in[open],
+.still .grid .cell.gf-pawn-pop,
+.still .faces button.gf-done-pop,
+.still .caseClosed.gf-seal-glow,
+.still .game .faces button,
+.still .game .tools button {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gf-press,
+  .gf-view-in,
+  #toast.gf-toast-in,
+  dialog.gf-dialog-in[open],
+  .grid .cell.gf-pawn-pop,
+  .faces button.gf-done-pop,
+  .caseClosed.gf-seal-glow,
+  .game .faces button,
+  .game .tools button {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* --- Finitions Polar Nocturne, Bureau lisible, Aide outils & Règles structurées --- */
+.office.salon17 {
+  background:
+    radial-gradient(ellipse 80% 38% at 50% 4%, rgba(228, 191, 130, 0.13), transparent 66%),
+    radial-gradient(ellipse 100% 60% at 50% 100%, rgba(4, 12, 18, 0.36), transparent 72%);
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.office .view header {
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.office-hdr-right14 {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.office-sound14 {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+}
+
+@media (max-width: 560px) {
+  .office-sound14 .sound-lbl14 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .office-sound14 {
+    padding: 6px;
+  }
+}
+
+.office .owlinks .mode-tab14 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 6px 6px;
+  line-height: 1.15;
+  border: 1px solid rgba(228, 191, 130, 0.32);
+  background: linear-gradient(180deg, #183644, #102530);
+  box-shadow: 0 4px 12px rgba(3, 10, 16, 0.28);
+}
+
+.office .owlinks .mode-tab14 strong {
+  font: 700 0.9rem/1.15 Georgia, serif;
+  color: #f7f0df;
+  letter-spacing: 0.01em;
+}
+
+.office .owlinks .mode-tab14 small {
+  font: 600 0.67rem/1.15 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: #e4bf82;
+}
+
+.office .owlinks .mode-tab14.has-fresh14 {
+  border-color: #e4bf82;
+  box-shadow: 0 0 0 1px rgba(228, 191, 130, 0.38), 0 4px 14px rgba(3, 10, 16, 0.36);
+}
+
+.office .folder .papier17 {
+  border: 1px solid rgba(228, 191, 130, 0.42);
+  box-shadow: 0 10px 24px rgba(3, 10, 16, 0.38), inset 0 1px 0 rgba(255, 248, 226, 0.24);
+}
+
+dialog {
+  border-color: rgba(228, 191, 130, 0.42);
+  box-shadow: 0 18px 46px rgba(2, 8, 14, 0.64), inset 0 1px 0 rgba(255, 244, 214, 0.1);
+}
+
+.panel-intro14 {
+  margin: 4px 0 10px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: rgba(23, 55, 68, 0.72);
+  border: 1px solid rgba(228, 191, 130, 0.3);
+  border-left: 3.5px solid #e4bf82;
+  color: #f3ead6;
+  font: 500 0.9rem/1.38 system-ui, -apple-system, sans-serif;
+  text-align: left;
+}
+
+/* --- Non-intrusive room tag when pinned over a pawn cell --- */
+.game .map .grid .room-tag13.on-pawn {
+  background: rgba(14, 33, 44, 0.78);
+  font-size: 8px;
+  line-height: 1.05;
+  padding: 0 3px;
+  border-color: rgba(250, 228, 182, 0.62);
+}
+
+/* --- Lien visuel suspect actif <-> témoignage & barre d'aide contextuelle --- */
+.game .clue {
+  border: 1px solid rgba(228, 191, 130, 0.34);
+  border-left: 4.5px solid #e4bf82;
+  box-shadow: 0 6px 18px rgba(4, 14, 22, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.game .faces button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 1.5px rgba(255, 244, 214, 0.5),
+    0 0 14px rgba(228, 191, 130, 0.28),
+    0 4px 12px rgba(4, 14, 22, 0.44);
+}
+
+.game .panel .tool-tip14 {
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgba(14, 35, 45, 0.86);
+  border: 1px solid rgba(228, 191, 130, 0.28);
+  color: #efe2c4;
+  font: 500 0.8rem/1.28 system-ui, -apple-system, sans-serif;
+  text-align: center;
+}
+
+.game .panel .tool-tip14.ready {
+  background: rgba(34, 62, 52, 0.92);
+  border-color: #e4bf82;
+  color: #fff6de;
+  font-weight: 600;
+}
+
+@keyframes gf-ready-pulse {
+  0%, 100% {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 0 0 0 rgba(228, 191, 130, 0.55);
+  }
+  50% {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.38), 0 0 0 6px rgba(228, 191, 130, 0);
+  }
+}
+
+.game .tools button.primary.ready14 {
+  animation: gf-ready-pulse 1.9s ease-in-out infinite;
+}
+
+/* --- Modale Les règles en 3 cartes scannables + légende pastillée --- */
+.rules-cards14 {
+  list-style: none;
+  margin: 8px 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+
+.rule-card14 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(13, 32, 42, 0.88);
+  border: 1px solid rgba(228, 191, 130, 0.32);
+}
+
+.rule-num14 {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3d9a8, #c59b59);
+  color: #10212b;
+  font: 700 0.88rem/26px Georgia, serif;
+  text-align: center;
+}
+
+.rule-card14 strong {
+  display: block;
+  color: #f4d69c;
+  font: 700 0.96rem/1.25 Georgia, serif;
+  margin-bottom: 2px;
+}
+
+.rule-card14 p {
+  margin: 0;
+  font: 400 0.88rem/1.36 system-ui, -apple-system, sans-serif;
+  color: #ece4d2;
+}
+
+.rules-legend14 {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+
+.legend-row14 {
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(12, 29, 38, 0.65);
+  border: 1px solid rgba(73, 97, 106, 0.45);
+  text-align: left;
+}
+
+.pill-ok14,
+.pill-no14 {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font: 700 0.74rem/1.35 system-ui, -apple-system, sans-serif;
+  vertical-align: middle;
+}
+
+.pill-ok14 {
+  background: #145c46;
+  color: #e9fff5;
+  border: 1px solid #4cc499;
+}
+
+.pill-no14 {
+  background: #6f222a;
+  color: #ffe9ec;
+  border: 1px solid #d67680;
+}
+
+/* --- Accessibilité .large, .contrast & mouvement réduit --- */
+.large .office .owlinks {
+  flex-wrap: wrap;
+}
+
+.large .office .owlinks .mode-tab14 {
+  flex: 1 1 100%;
+}
+
+.large .office-sound14 .sound-lbl14 {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  overflow: visible;
+}
+
+.contrast .office .owlinks .mode-tab14,
+.contrast .panel-intro14,
+.contrast .game .panel .tool-tip14,
+.contrast .rule-card14,
+.contrast .legend-row14 {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: none;
+}
+
+.contrast .pill-ok14,
+.contrast .pill-no14 {
+  background: #000000;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+}
+
+.still .game .tools button.primary.ready14 {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game .tools button.primary.ready14 {
+    animation: none !important;
+  }
+}
+
+/* --- Jalon 15.2 : Modales Réglages structurées & Carte Défi du jour --- */
+.settings-group152 {
+  margin: 0 0 10px;
+  padding: 10px 12px 6px;
+  border-radius: 12px;
+  background: rgba(10, 27, 36, 0.84);
+  border: 1px solid rgba(228, 191, 130, 0.28);
+  text-align: left;
+}
+
+.settings-group152 h3 {
+  margin: 0 0 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(228, 191, 130, 0.2);
+  font: 700 0.78rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e4bf82;
+}
+
+.settings-group152 label {
+  min-height: 44px;
+  padding: 2px 0;
+  font: 500 0.94rem/1.3 system-ui, -apple-system, sans-serif;
+  color: #f5efdf;
+}
+
+.settings-foot152 {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.daily-meta152 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(10, 27, 36, 0.88);
+  border: 1px solid rgba(228, 191, 130, 0.34);
+  text-align: left;
+}
+
+.daily-meta152 strong {
+  font: 700 1.08rem/1.25 Georgia, serif;
+  color: #f8e4be;
+}
+
+.daily-meta152 span {
+  font: 500 0.85rem/1.35 system-ui, -apple-system, sans-serif;
+  color: #d9e4e8;
+}
+
+.daily-meta152 b {
+  color: #f0cf93;
+}
+
+.contrast .settings-group152,
+.contrast .daily-meta152 {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.contrast .settings-group152 h3,
+.contrast .settings-group152 label,
+.contrast .daily-meta152 strong,
+.contrast .daily-meta152 span,
+.contrast .daily-meta152 b {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.large .settings-group152 label {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* --- Jalon 15.5 : Bureau — Archives/Vitrine/Registre remontés & barre pied de page tout en bas --- */
+body .office.salon17 .subModes14 {
+  order: -3;
+  margin: 0;
+}
+
+body .office.salon17 .footline {
+  order: 20;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(228, 191, 130, 0.2);
+}
+
+body .office.salon17 .footline #offline {
+  order: 10;
+  flex: 1 0 100%;
+  text-align: center;
+  margin-top: 2px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(235, 224, 200, 0.72);
+}
+
+.contrast body .office.salon17 .footline {
+  border-top-color: #ffffff;
+}
+
+.contrast body .office.salon17 .footline #offline {
+  color: #ffffff;
+}
