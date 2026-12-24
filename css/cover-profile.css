@@ -2179,3 +2179,266 @@ body .office.salon17 .footline .cover3-back {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+ * JALON 21 : Refonte haut de gamme de l'écran d'accueil (.cover3-poster15)
+ * — Faisceau de phare portuaire lent, reflets de lanternes, typographie or
+ *   champagne gravée, dock verre fumé à liseré laiton & bandeau statut.
+ * ========================================================================== */
+@keyframes cover21-beacon-sweep {
+  0% {
+    transform: rotate(-22deg) scale(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: rotate(14deg) scale(1.06);
+    opacity: 0.44;
+  }
+  100% {
+    transform: rotate(-22deg) scale(1);
+    opacity: 0.24;
+  }
+}
+
+@keyframes cover21-glint-pulse {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes cover21-play-sheen {
+  0%, 72% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  82% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.cover3-beacon21 {
+  position: absolute;
+  top: -18%;
+  left: -12%;
+  width: 124%;
+  height: 110%;
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: 18% 22%;
+  background: conic-gradient(
+    from 108deg at 18% 22%,
+    transparent 0deg,
+    rgba(246, 221, 166, 0.14) 11deg,
+    rgba(246, 221, 166, 0.04) 22deg,
+    transparent 34deg
+  );
+  filter: blur(10px);
+  animation: cover21-beacon-sweep 24s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.cover3-glints21 {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cover3-glint21 {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3cf 0%, rgba(232, 184, 102, 0.72) 45%, transparent 72%);
+  box-shadow: 0 0 14px 4px rgba(228, 191, 130, 0.38);
+  animation: cover21-glint-pulse 5.6s ease-in-out infinite;
+}
+
+.cover3-glint21.g1 { left: 16%; top: 54%; animation-delay: 0s; }
+.cover3-glint21.g2 { left: 29%; top: 49%; width: 5px; height: 5px; animation-delay: 1.4s; }
+.cover3-glint21.g3 { left: 74%; top: 46%; width: 7px; height: 7px; animation-delay: 2.3s; }
+.cover3-glint21.g4 { left: 84%; top: 53%; width: 5px; height: 5px; animation-delay: 3.7s; }
+.cover3-glint21.g5 { left: 52%; top: 42%; width: 4px; height: 4px; animation-delay: 4.5s; }
+
+/* Cadre & vignette plus profonds */
+.cover3-poster15 {
+  box-shadow:
+    0 28px 72px rgba(2, 8, 14, 0.84),
+    0 0 0 1px rgba(236, 200, 136, 0.32),
+    inset 0 0 80px rgba(2, 10, 18, 0.45);
+}
+
+.cover3-frame15 {
+  border-color: rgba(235, 200, 138, 0.38);
+  box-shadow:
+    inset 0 0 0 4px rgba(5, 16, 24, 0.34),
+    inset 0 0 0 5px rgba(235, 200, 138, 0.17);
+}
+
+/* Titre gravé champagne-or */
+.cover3-hero15 h1 {
+  background: linear-gradient(180deg, #fffdf5 0%, #faebd0 48%, #d8ae68 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 2px 0 rgba(12, 26, 36, 0.72))
+    drop-shadow(0 10px 26px rgba(2, 8, 14, 0.9));
+  text-shadow: none;
+}
+
+.cover3-hero15 .cover3-sub {
+  color: #f6e1b8;
+  letter-spacing: 0.08em;
+}
+
+.cover3-hero15 .cover3-clock15 {
+  width: 88px;
+  height: 88px;
+  filter: drop-shadow(0 10px 24px rgba(2, 8, 14, 0.72));
+}
+
+/* Dock verre fumé haut de gamme + filet laiton lumineux */
+.cover3-dock15 {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 29, 40, 0.86) 0%,
+    rgba(6, 18, 26, 0.92) 100%
+  );
+  border: 1px solid rgba(235, 200, 138, 0.38);
+  box-shadow:
+    0 22px 48px rgba(2, 8, 14, 0.72),
+    inset 0 1px 0 rgba(255, 246, 224, 0.22);
+  overflow: hidden;
+}
+
+.cover3-dock15::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(248, 222, 166, 0.85) 50%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.cover3-status21 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 2px 6px 4px;
+  font: 600 0.69rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #e9cfa0;
+  border-bottom: 1px solid rgba(228, 191, 130, 0.16);
+}
+
+.cover3-status21 i {
+  font-style: normal;
+  font-size: 0.52rem;
+  color: rgba(228, 191, 130, 0.65);
+}
+
+/* Reflet métallique subtil sur le bouton principal */
+.cover3-dock15 .cover3-play {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(122deg, #fff0cb 0%, #e9c27e 48%, #c99a50 100%);
+  box-shadow:
+    0 10px 26px rgba(2, 8, 14, 0.52),
+    0 0 0 1px rgba(255, 244, 214, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.cover3-dock15 .cover3-play::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.62), transparent);
+  pointer-events: none;
+  animation: cover21-play-sheen 7.5s ease-in-out infinite;
+}
+
+.cover3-dock15 .cover3-daily-btn,
+.cover3-dock15 .cover3-profile-btn {
+  background: linear-gradient(155deg, rgba(18, 44, 57, 0.86) 0%, rgba(10, 27, 37, 0.92) 100%);
+  border-color: rgba(232, 197, 134, 0.34);
+  box-shadow:
+    0 8px 18px rgba(2, 8, 14, 0.4),
+    inset 0 1px 0 rgba(255, 245, 222, 0.1);
+}
+
+.cover3-dock15 .cover3-daily-btn:hover,
+.cover3-dock15 .cover3-profile-btn:hover {
+  border-color: rgba(246, 217, 158, 0.68);
+  background: linear-gradient(155deg, rgba(23, 55, 70, 0.92) 0%, rgba(13, 34, 46, 0.96) 100%);
+}
+
+@media (max-height: 620px) and (orientation: portrait) {
+  .cover3-status21 {
+    display: none;
+  }
+}
+
+.large .cover3-status21 {
+  font-size: 0.72rem;
+  flex-wrap: wrap;
+}
+
+/* Accessibilité AAA .contrast */
+.contrast .cover3-beacon21,
+.contrast .cover3-glints21,
+.contrast .cover3-dock15::before,
+.contrast .cover3-dock15 .cover3-play::after {
+  display: none !important;
+}
+
+.contrast .cover3-hero15 h1 {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #ffffff !important;
+  filter: none !important;
+}
+
+.contrast .cover3-status21,
+.contrast .cover3-status21 i {
+  color: #ffffff !important;
+  border-bottom-color: #ffffff !important;
+}
+
+/* Mouvement réduit .still & prefers-reduced-motion */
+.still .cover3-beacon21,
+.still .cover3-glint21,
+.still .cover3-dock15 .cover3-play::after {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover3-beacon21,
+  .cover3-glint21,
+  .cover3-dock15 .cover3-play::after {
+    animation: none !important;
+  }
+}

@@ -599,6 +599,19 @@
     );
   }
 
+  function beaconGlintsMarkup21() {
+    return (
+      '<div class="cover3-beacon21" aria-hidden="true"></div>' +
+      '<div class="cover3-glints21" aria-hidden="true">' +
+      '<span class="cover3-glint21 g1"></span>' +
+      '<span class="cover3-glint21 g2"></span>' +
+      '<span class="cover3-glint21 g3"></span>' +
+      '<span class="cover3-glint21 g4"></span>' +
+      '<span class="cover3-glint21 g5"></span>' +
+      '</div>'
+    );
+  }
+
   function clockMedallionMarkup() {
     const ticks = [];
     for (let i = 0; i < 12; i++) {
@@ -606,13 +619,13 @@
       const major = i % 3 === 0;
       ticks.push(
         '<line x1="50" y1="' +
-          (major ? '7.5' : '9.5') +
+          (major ? '7' : '9.5') +
           '" x2="50" y2="' +
-          (major ? '14.5' : '13.5') +
+          (major ? '14.5' : '13.2') +
           '" stroke="currentColor" stroke-width="' +
-          (major ? '1.75' : '1.05') +
+          (major ? '1.85' : '1.0') +
           '" stroke-linecap="round" opacity="' +
-          (major ? '0.92' : '0.62') +
+          (major ? '0.96' : '0.62') +
           '" transform="rotate(' +
           angle +
           ' 50 50)"/>',
@@ -621,17 +634,25 @@
     return (
       '<div class="cover3-clock15" aria-hidden="true">' +
       '<svg class="cover3-clock-svg15" viewBox="0 0 100 100">' +
-      '<circle cx="50" cy="50" r="46.5" fill="rgba(6, 19, 28, 0.56)" stroke="currentColor" stroke-width="1.25" opacity="0.88"/>' +
-      '<circle cx="50" cy="50" r="42.5" fill="none" stroke="currentColor" stroke-width="0.65" opacity="0.48"/>' +
-      '<circle cx="50" cy="50" r="34.5" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1.5 2.5" opacity="0.42"/>' +
+      '<defs>' +
+      '<radialGradient id="coverDial21" cx="42%" cy="34%" r="65%">' +
+      '<stop offset="0%" stop-color="#193a4b" stop-opacity="0.72"/>' +
+      '<stop offset="72%" stop-color="#081a26" stop-opacity="0.88"/>' +
+      '<stop offset="100%" stop-color="#041018" stop-opacity="0.96"/>' +
+      '</radialGradient>' +
+      '</defs>' +
+      '<circle cx="50" cy="50" r="47.5" fill="url(#coverDial21)" stroke="currentColor" stroke-width="1.45" opacity="0.95"/>' +
+      '<circle cx="50" cy="50" r="43.2" fill="none" stroke="currentColor" stroke-width="0.65" opacity="0.54"/>' +
+      '<circle cx="50" cy="50" r="34.5" fill="none" stroke="currentColor" stroke-width="0.65" stroke-dasharray="1.4 2.6" opacity="0.46"/>' +
+      '<polygon points="50,3.2 52.3,5.5 50,7.8 47.7,5.5" fill="#f7dfa8" opacity="0.92"/>' +
       '<g class="cover3-clock-ticks15">' +
       ticks.join('') +
       '</g>' +
-      '<line class="cover3-hour-hand15" x1="50" y1="50" x2="50" y2="23" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" transform="rotate(-0.5 50 50)"/>' +
-      '<line class="cover3-minute-hand15" x1="50" y1="50" x2="50" y2="14.5" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" transform="rotate(-6 50 50)"/>' +
+      '<line class="cover3-hour-hand15" x1="50" y1="50" x2="50" y2="22.5" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" transform="rotate(-0.5 50 50)"/>' +
+      '<line class="cover3-minute-hand15" x1="50" y1="50" x2="50" y2="14" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" transform="rotate(-6 50 50)"/>' +
       '<g class="cover3-second-hand15">' +
-      '<line x1="50" y1="57" x2="50" y2="12" stroke="#f7dfa8" stroke-width="0.95" stroke-linecap="round"/>' +
-      '<circle cx="50" cy="12" r="1.4" fill="#f7dfa8"/>' +
+      '<line x1="50" y1="57" x2="50" y2="11.5" stroke="#fae4b2" stroke-width="0.95" stroke-linecap="round"/>' +
+      '<circle cx="50" cy="11.5" r="1.5" fill="#fae4b2"/>' +
       '</g>' +
       '</svg>' +
       '<span class="cover3-seal">N</span>' +
@@ -719,6 +740,7 @@
       '<section class="cover3 cover3-poster15" aria-labelledby="cover3-title">' +
       '<div class="cover3-backdrop15" role="img" aria-label="Port de Valbrume sous la pluie"></div>' +
       '<div class="cover3-mist15" aria-hidden="true"></div>' +
+      beaconGlintsMarkup21() +
       rainSvgMarkup() +
       decoFrameMarkup() +
       '<div class="cover3-topbar">' +
@@ -743,6 +765,19 @@
       '<p class="cover3-tagline15">Chaque témoignage est vrai. Une minute manque au registre.</p>' +
       '</header>' +
       '<div class="cover3-dock15">' +
+      '<div class="cover3-status21" aria-label="Catalogue hors-ligne : 2 chapitres et ' +
+      ((ctx && ctx.totalCatalog) || 69) +
+      ' affaires">' +
+      '<span>Chapitres I &amp; II</span>' +
+      '<i aria-hidden="true">◆</i>' +
+      '<span>' +
+      ((ctx && ctx.totalCatalog) || 69) +
+      ' enquêtes</span>' +
+      '<i aria-hidden="true">◆</i>' +
+      '<span>' +
+      plural(solved, 'classée', 'classées') +
+      '</span>' +
+      '</div>' +
       '<div class="cover3-actions">' +
       '<button type="button" data-a="enterHub3" class="primary cover3-play" aria-label="' +
       (hasResume ? 'Reprendre l’enquête en cours : ' + escapeHtml(ctx.resumeTitle) : 'Jouer — ouvrir le bureau des enquêtes') +

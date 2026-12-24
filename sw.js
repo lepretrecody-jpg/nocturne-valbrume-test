@@ -3,7 +3,7 @@
  */
 const root=new URL(self.registration.scope);
 const prefix="nocturne-valbrume-"+encodeURIComponent(root.pathname)+":";
-const key=prefix+"v100j19a8d3";
+const key=prefix+"v100j21a4d7";
 const files = [
   "./",
   "./index.html",
@@ -30,6 +30,7 @@ const files = [
   "./js/ui/jalon16-enhancements.js",
   "./js/ui/jalon18-difficulty.js",
   "./js/ui/actions-controller.js",
+  "./js/ui/jalon20-topchrono.js",
   "./js/ui/input-handlers.js",
   "./js/shell-ios/lifecycle.js",
   "./js/data/catalog-accessor.js",
